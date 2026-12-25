@@ -7820,7 +7820,7 @@ const ENG=(()=>{
   let more=0, waits=[];
   function loadMore(cb){
     if(more>=2){ cb(); return; } waits.push(cb); if(more===1) return; more=1;
-    const s=document.createElement('script'); s.src='rinri_eng.js?v=bf5b852b';
+    const s=document.createElement('script'); s.src='rinri_eng.js?v=e633996d';
     const done=ok=>{ more=ok?2:3; if(ok) prep(); waits.splice(0).forEach(f=>f()); };
     s.onload=()=>done(true); s.onerror=()=>done(false); document.head.appendChild(s);
   }
