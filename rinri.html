@@ -744,7 +744,10 @@ button.en-pn:not([disabled]){cursor:pointer}button.en-pn:not([disabled]):hover{b
 .en-text>p{border-radius:10px;transition:background .2s}.en-text>p.speak{background:var(--accent-soft);box-shadow:0 0 0 6px var(--accent-soft)}
 .en-tts{gap:8px}.en-tts .seg{flex:1 1 200px}
 .en-u{margin:0;font-size:14.5px}
-#en-kj{font-size:16px;line-height:1.7}
+.en-kj textarea{font-size:16px;line-height:1.7}
+.en-kj+.en-kj{border-top:1px dashed var(--line);padding-top:14px}
+.en-ai-t{white-space:pre-wrap;line-height:1.8;font-size:14.5px}
+.en-kj .row .btn{flex:1 1 auto}
 .en-ja{margin-top:-4px}.en-ja p{font-size:14px;margin-top:6px}
 .en-q+.en-q{border-top:1px dashed var(--line);padding-top:14px}
 .en-q .qtext{font-family:Georgia,"Times New Roman",serif;font-weight:700}
@@ -7249,15 +7252,242 @@ kj:{q:"第4段落の下線部 it does not take seriously the distinction between
 vocab:[["occupy","占める"],["thought experiment","思考実験"],["favor","〜に有利にする"],["guarantee","保障する"],["inequality","不平等"],["the least advantaged","最も恵まれない人々"],["outweigh","〜に勝る"],["spark","引き起こす"]]}
 ];
 
+/* ========== 英語長文：人物ごとの3本セット（人生／思想／思想） ========== */
+const ENGX=[
+{id:'e1L',who:'socrates',kind:'life',f:'greek',title:'A Stonemason\'s Son in the Agora',sub:'ソクラテスの生涯',
+paras:[
+["Socrates was born in Athens around 470 BC, when the city was growing into the most powerful state in Greece. His father, Sophroniscus, is said to have been a stonemason or sculptor, and his mother, Phaenarete, was a maia, a woman who helped at births. Later, Socrates would compare his own way of teaching to her work.",
+ "ソクラテスは紀元前470年ごろ、アテネがギリシアで最も強い国家へと成長しつつあった時代に生まれた。父ソフロニスコスは石工か彫刻家だったと伝えられ、母ファイナレテは出産を手助けする女性（マイア）だった。のちにソクラテスは、自分の教え方を母の仕事になぞらえることになる。"],
+["Unlike many thinkers of his time, he did not travel abroad to study, and he left Athens mainly to fight for it. As a heavy-armed soldier, he served in the battles of Potidaea, Delium, and Amphipolis. Plato's dialogues describe him as remarkably calm in danger and able to endure cold and hunger better than anyone else. At Potidaea, he is said to have saved the life of the young Alcibiades.",
+ "当時の多くの思想家と違って、彼は学ぶために外国へ旅することはなく、アテネを離れたのはおもに国のために戦うときだった。重装歩兵として、ポテイダイア・デリオン・アンフィポリスの戦いに加わった。プラトンの対話篇は、彼が危険の中でも驚くほど落ち着いており、誰よりも寒さや飢えに耐えられた人物として描いている。ポテイダイアでは、若いアルキビアデスの命を救ったと伝えられる。"],
+["Back in the city, he spent his days in the agora, the public square, talking with anyone who would answer him: generals, politicians, craftsmen, and young men from wealthy families. He took no fees, which set him apart from the Sophists, the paid teachers of rhetoric. He married Xanthippe, and they had three sons. Ancient writers later turned her into a symbol of a difficult wife, but there is little reliable evidence for this picture.",
+ "町に戻ると、彼は広場（アゴラ）で日々を過ごし、応じてくれる人なら誰とでも語り合った。将軍、政治家、職人、裕福な家の若者たちである。彼は謝礼を受け取らなかった。この点で、弁論術を教えて報酬を得ていたソフィストとは一線を画していた。彼はクサンティッペと結婚し、三人の息子をもうけた。後世の書き手は彼女を「悪妻」の象徴に仕立てたが、その姿を裏づける確かな証拠はほとんどない。"],
+["His questioning made enemies as well as friends. Some of the young men who admired him, such as Alcibiades and Critias, later became associated with disasters and cruelty in Athenian politics. After Athens lost the long war with Sparta, many citizens were looking for someone to blame.",
+ "彼の問いかけは、友人だけでなく敵もつくった。彼を慕った若者の中には、アルキビアデスやクリティアスのように、のちにアテネの政治の災厄や残虐と結びつけられた者もいた。アテネがスパルタとの長い戦争に敗れたあと、多くの市民が責任を負わせる相手を探していた。"],
+["In 399 BC, at about the age of seventy, Socrates was tried and condemned to death. According to Plato's Phaedo, he spent his last day discussing the immortality of the soul with his friends before calmly drinking the hemlock. He wrote nothing himself, yet through Plato, Xenophon, and others, the man who claimed to know nothing became one of the most famous figures in the history of thought.",
+ "紀元前399年、70歳ごろのソクラテスは裁判にかけられ、死刑を宣告された。プラトンの『パイドン』によれば、彼は最後の日を友人たちと魂の不死について語り合って過ごし、そのあと落ち着いてドクニンジンの毒を飲んだ。彼自身は何も書かなかった。それでも、プラトンやクセノフォンらを通して、何も知らないと言ったこの男は、思想史で最も有名な人物の一人になった。"]],
+qs:[
+{q:"How did Socrates differ from the Sophists, according to paragraph 3?",c:["He did not charge money for his conversations.","He taught rhetoric only to wealthy young men.","He traveled abroad to collect knowledge.","He refused to talk with craftsmen and soldiers."],a:0,
+ ex:"He took no fees, which set him apart from the Sophists。ソフィストは報酬を取って弁論術を教えた。旅をしなかったのは第2段落、職人とも話したのは第3段落。"},
+{q:"What does the passage suggest about the popular image of Xanthippe as a difficult wife?",c:["It may not be based on reliable evidence.","It was confirmed by Plato's dialogues.","It explains why Socrates spent his days in the agora.","It was the main reason Socrates was put on trial."],a:0,
+ ex:"there is little reliable evidence for this picture。「悪妻」像は後世の書き手が作ったもので、確かな証拠は少ない、と筆者は留保をつけている。"},
+{q:"Choose the word that best fills the blank: \"He took no fees, ( ) set him apart from the Sophists.\"",c:["which","what","that","it"],a:0,
+ ex:"【語法】前の節全体（謝礼を取らなかったこと）を受ける非制限用法の関係代名詞は which。that は非制限用法（コンマの後）に使えない。what は先行詞を含むので不可。it では2つの文をつなげない。"},
+{q:"Why does the author mention the end of the war with Sparta in paragraph 4?",c:["To explain why many Athenians wanted someone to blame.","To show that Socrates fought bravely in that war.","To argue that Sparta caused Socrates' death.","To prove that Alcibiades was innocent."],a:0,
+ ex:"After Athens lost the long war ..., many citizens were looking for someone to blame。裁判の背景として、敗戦後の責任追及の空気を示している。"},
+{q:"【倫理】ソクラテスについて、本文と倫理の知識から言えることとして最も適当なものはどれか。",c:["著作を残さず、プラトンらの記録によって思想が伝えられた。","ソフィストと同じく、報酬を受けて弁論術を教えた。","『国家』を著し、イデア論と哲人政治を説いた。","アテネを離れてイオニアで自然哲学を学んだ。"],a:0,jp:1,
+ ex:"ソクラテスは何も書かず、プラトンの対話篇やクセノフォンの著作で知られる。『国家』とイデア論はプラトン。自然哲学はタレスらイオニアの哲学者たち。"}],
+kjs:[
+{t:'和訳',q:'第2段落の下線部を和訳せよ。',u:"Plato's dialogues describe him as remarkably calm in danger and able to endure cold and hunger better than anyone else.",
+ m:'プラトンの対話篇は、彼を、危険の中でも驚くほど落ち着いており、誰よりもうまく寒さや飢えに耐えることのできる人物として描いている。',
+ el:['describe A as ～ を「Aを～として描く」と訳している','remarkably calm in danger（危険の中で驚くほど落ち着いている）を落とさず訳している','able to endure cold and hunger better than anyone else（誰よりも寒さと飢えに耐えられる）の比較を訳している']},
+{t:'指示語',q:'第3段落の下線部 this picture は何を指すか。本文に即して30字以内の日本語で説明せよ。',u:'this picture',
+ m:'クサンティッペが扱いにくい妻、つまり悪妻だったという後世の人物像。',
+ el:['クサンティッペ（ソクラテスの妻）についての像だと示している','「扱いにくい妻・悪妻」という中身を書いている','後世の書き手がつくったイメージである点に触れ、30字以内に収めている']},
+{t:'内容説明',q:'第5段落の下線部 the man who claimed to know nothing became one of the most famous figures in the history of thought について、筆者がこの文で表している逆説（意外な対比）とは何か。本文に即して70字以内の日本語で説明せよ。',u:'the man who claimed to know nothing became one of the most famous figures in the history of thought',
+ m:'自分は何も知らないと言い、著作も一つも残さなかった人物が、弟子たちの記録を通して、思想史で最も有名な人物の一人になったという対比。',
+ el:['「何も知らないと言った」ことを押さえている','自分では何も書かなかったことに触れている','それでも（弟子の記録を通じて）最も有名な思想家の一人になった、という対比の形でまとめている']}],
+pts:[
+["構文","His father, Sophroniscus, is said to have been a stonemason","be said to have＋過去分詞は「〜だったと言われている」。完了不定詞は述語動詞（is said）より前の時を表す。伝記で「言い伝え」を示す定番の形。"],
+["語法","He took no fees, which set him apart from the Sophists.","前の文全体を受ける , which。set A apart from B は「AをBから際立たせる・区別する」。"],
+["構文","the man who claimed to know nothing became one of the most famous figures","主語は the man who claimed to know nothing まで。関係詞節を一まとまりにして、動詞 became を見つける。"],
+["倫理","ソフィストとの違い・問答法・著作を残さなかったこと","共テでは「報酬を取らない」「弁論術ではなく真理の探究」「プラトン・クセノフォンの記録」が人物特定の手がかりになる。"]],
+vocab:[["stonemason","石工"],["heavy-armed soldier","重装歩兵"],["endure","耐える"],["agora","広場（アゴラ）"],["fee","謝礼・報酬"],["rhetoric","弁論術"],["condemn","有罪とする・宣告する"],["hemlock","ドクニンジン（の毒）"]]},
+
+{id:'e1b',who:'socrates',kind:'idea',f:'greek',title:'Why Socrates Stayed',sub:'ソクラテス：『クリトン』と「善く生きる」',
+paras:[
+["A few days before his execution, Socrates was visited in prison by his old friend Crito. Everything had been arranged: the guards could be bribed, and friends abroad were ready to welcome him. Crito begged him to escape, arguing that people would think his friends had been too cowardly or too stingy to save him.",
+ "処刑の数日前、ソクラテスは牢獄で旧友クリトンの訪問を受けた。準備はすべて整っていた。看守は買収でき、外国の友人たちも彼を迎える用意ができていた。クリトンは逃げるよう懇願し、そうしなければ世間は、友人たちが臆病だったかけちだったせいで彼を救わなかったと思うだろう、と訴えた。"],
+["Socrates replied that they should not care about what most people think, but about what the person who truly understands justice would say. The question was not whether escape was possible, but whether it was just. \"We must value most,\" he said, \"not living, but living well,\" and living well means living honorably and justly.",
+ "ソクラテスは、多くの人がどう思うかではなく、正義を本当に理解している人が何と言うかを気にかけるべきだと答えた。問題は逃げることができるかどうかではなく、逃げることが正しいかどうかだった。「最も大切にすべきなのは、ただ生きることではなく、善く生きることだ」と彼は言った。そして善く生きるとは、立派に、正しく生きることである。"],
+["He then imagined the Laws of Athens speaking to him. You were born, raised, and educated under us, they say. For seventy years you were free to leave the city if you disliked us, yet you stayed and enjoyed its benefits. By doing so, you agreed to obey us. If you now break this agreement because one verdict goes against you, you are trying, as far as you can, to destroy us.",
+ "次に彼は、アテネの国法が自分に語りかける場面を思い描いた。国法はこう言う。おまえは私たちのもとで生まれ、育てられ、教育を受けた。70年のあいだ、私たちが気に入らなければいつでも国を出ていくことができたのに、おまえはとどまって国の恩恵を受けてきた。そうすることで、おまえは私たちに従うことに同意したのだ。一つの判決が自分に不利だからといってこの約束を破るなら、おまえはできるかぎり私たちを壊そうとしていることになる。"],
+["Socrates also held that one must never do wrong, even in return for a wrong. Even if the verdict was unjust, answering injustice with injustice would harm his own soul, which mattered more to him than his life. Escaping would also make his whole life of teaching about virtue look false.",
+ "ソクラテスはまた、たとえ不正をされた仕返しであっても、決して不正をしてはならないと考えた。判決が不当だったとしても、不正に不正で応じることは自分の魂を損なう。そして彼にとって、魂は命より大切だった。逃げれば、徳について教えてきた自分の生涯全体がうそに見えてしまう。"],
+["Some readers find the argument troubling, since it seems to demand obedience even to unjust decisions. Others note that Socrates had earlier refused orders he considered wrong. Still, the Crito is often read as an early example of the idea that citizens' obligations rest on a kind of agreement.",
+ "この議論を気がかりに思う読者もいる。不正な決定にさえ従うことを求めているように見えるからだ。一方で、ソクラテスが以前、不正だと考えた命令を拒んだことを指摘する読者もいる。それでも『クリトン』は、市民の義務がある種の合意にもとづくという考えの早い例として読まれることが多い。"]],
+qs:[
+{q:"Why did Crito want Socrates to escape, according to paragraph 1?",c:["He worried that people would think Socrates' friends had failed him.","He believed the guards would kill Socrates before the execution.","He wanted Socrates to teach philosophy abroad.","He thought the Laws of Athens allowed prisoners to leave."],a:0,
+ ex:"people would think his friends had been too cowardly or too stingy to save him。世間体（友人が臆病・けちだと思われること）を心配している。"},
+{q:"In paragraph 3, the Laws argue that Socrates agreed to obey them because he",c:["chose to stay in Athens for seventy years and enjoyed its benefits","signed a written contract when he became a citizen","promised Crito that he would never break the law","was forced by the court to accept the verdict"],a:0,
+ ex:"you were free to leave ... yet you stayed and enjoyed its benefits. By doing so, you agreed。とどまったこと自体が同意を意味する、という暗黙の同意の議論。書面の契約は出てこない。"},
+{q:"Choose the phrase that best fills the blank: \"one must never do wrong, ( ) in return for a wrong.\"",c:["even","even though","even if","as if"],a:0,
+ ex:"【語法】後ろは in return for a wrong という前置詞句なので、副詞 even（〜でさえ）が入る。even though / even if は後ろに主語と動詞のある節をとる。"},
+{q:"Which of the following best describes the author's attitude in paragraph 5?",c:["The author presents different readings of the argument.","The author strongly rejects Socrates' reasoning.","The author claims that Socrates obeyed every order he received.","The author says that the Crito has no influence today."],a:0,
+ ex:"Some readers ... Others note ... Still, ... と、複数の読み方を並べて紹介している。2つ目・4つ目は言い過ぎ。3つ目は Others note の内容（不正な命令を拒んだ）と逆。"},
+{q:"【倫理】第2段落の「ただ生きることではなく、善く生きること」と最も関係の深いソクラテスの考えはどれか。",c:["魂への配慮","イデアの想起","中庸（メソテース）","アタラクシア"],a:0,jp:1,
+ ex:"善く生きるとは魂をよいものにすること（魂への配慮）。イデアの想起はプラトン、中庸はアリストテレス、アタラクシア（心の平静）はエピクロス派。"}],
+kjs:[
+{t:'和訳',q:'第2段落の下線部を和訳せよ。',u:"The question was not whether escape was possible, but whether it was just.",
+ m:'問題は、逃げることが可能かどうかではなく、逃げることが正しいかどうかだった。',
+ el:['not A but B（AではなくB）の構造を訳している','whether ～ を「～かどうか」と2か所とも訳している','it が escape を指すことを訳文で明らかにしている（「それ」のままにしていない）']},
+{t:'指示語',q:'第3段落の下線部 this agreement とは、どのような約束か。本文に即して50字以内の日本語で説明せよ。',u:'this agreement',
+ m:'国を出る自由があったのにアテネにとどまり恩恵を受けたことで、国法に従うと同意したという約束。',
+ el:['70年間、国を出る自由があったことに触れている','それでもとどまり、国の恩恵を受けたことを書いている','その結果「国法に従う」と同意したことになる、とまとめている']},
+{t:'内容説明',q:'第4段落によれば、ソクラテスが判決を不当だと考えていても逃げなかった理由は何か。2点にまとめて80字以内の日本語で説明せよ。',u:'Even if the verdict was unjust, answering injustice with injustice would harm his own soul',
+ m:'不正に対して不正で応じれば命より大切な自分の魂を損なうことになり、さらに逃げれば徳について教えてきた自分の生涯がうそに見えてしまうから。',
+ el:['不正に不正で応じることは魂を損なう（魂は命より大切）','逃げると、徳を説いてきた生涯が偽りに見える','2点に分けて、80字以内でまとめている']}],
+pts:[
+["構文","We must value most not living, but living well","not A but B の A・B に動名詞が入った形。value most は「最も大切にする」。『クリトン』の有名な一節。"],
+["語法","one must never do wrong, even in return for a wrong","even は前置詞句の前にも置ける副詞。even if / even though は節（主語＋動詞）の前。慶應の語法問題で狙われやすい区別。"],
+["構文","If you now break this agreement because one verdict goes against you, you are trying, as far as you can, to destroy us.","主節は you are trying to destroy us。as far as you can は挿入。because 節は break にかかる。"],
+["倫理","魂への配慮・「善く生きる」・暗黙の同意","社会契約説（ホッブズ・ロック・ルソー）より前に「同意が服従の根拠になる」という発想が見られる点を押さえる。"]],
+vocab:[["execution","処刑"],["bribe","買収する"],["stingy","けちな"],["honorably","立派に・名誉をもって"],["verdict","評決・判決"],["in return for ~","〜の仕返しに・見返りに"],["obligation","義務"],["troubling","気がかりな・悩ましい"]]},
+
+{id:'e2L',who:'buddha',kind:'life',f:'india',title:'The Prince Who Left the Palace',sub:'ブッダの生涯',
+paras:[
+["The Buddha's dates are uncertain. Many scholars now place his life in the fifth century BC, though older accounts put his birth earlier. According to Buddhist tradition, he was born in the Lumbini garden, in what is now southern Nepal, as the son of Suddhodana, a leader of the Shakya clan, and Queen Maya.",
+ "ブッダの生きた年代ははっきりしない。現在の多くの研究者は彼の生涯を紀元前5世紀に置くが、古い説はもっと早い誕生年を挙げている。仏教の伝承によれば、彼は現在のネパール南部にあたるルンビニーの園で、シャカ族の長スッドーダナとマーヤー王妃の子として生まれた。"],
+["Tradition says that his father, hoping that his son would become a great king rather than a religious teacher, kept him inside the palace and surrounded him with pleasure. Siddhartha married Yasodhara, and they had a son, Rahula. Yet, the story goes, when he went out of the palace and saw an old man, a sick man, a dead body, and finally a calm wandering monk, he began to ask what could free human beings from suffering.",
+ "伝承によれば、父は息子が宗教者ではなく偉大な王になることを望み、彼を宮殿の中にとどめ、快楽で取り囲んだ。シッダッタはヤソーダラーと結婚し、二人には息子ラーフラが生まれた。ところが物語によれば、宮殿の外に出た彼は、老人・病人・死者、そして最後に落ち着いた様子の出家修行者を見て、何が人間を苦しみから解き放つことができるのかを問い始めた。"],
+["At about the age of twenty-nine, according to the traditional account, he left his family and his comfortable life to become a wandering seeker. For several years he studied meditation under famous teachers and then practiced extreme fasting. When neither path brought the freedom he sought, he accepted a bowl of food, regained his strength, and sat down to meditate under a tree at Bodh Gaya.",
+ "伝統的な説明によれば、29歳ごろ、彼は家族と安楽な生活を捨てて遍歴の求道者となった。数年のあいだ、有名な師のもとで瞑想を学び、その後は極端な断食を行った。どちらの道も求める自由をもたらさなかったとき、彼は一杯の食べ物を受け取って体力を取り戻し、ブッダガヤの木の下に座って瞑想した。"],
+["There, the tradition says, he attained awakening at about thirty-five. He first taught at the Deer Park near Varanasi, at what is now Sarnath, where five former companions became his first disciples. For the next forty-five years or so he walked across the plains of northern India, teaching people of every social class and gathering a community of monks and, later, nuns.",
+ "伝承によれば、彼はそこで35歳ごろに悟りを開いた。最初の説法は、ヴァーラーナシー近郊の鹿野苑、現在のサールナートで行われ、かつての修行仲間5人が最初の弟子となった。その後およそ45年間、彼は北インドの平原を歩いて回り、あらゆる身分の人々に教えを説き、出家の男性たち、のちには女性たちの共同体（サンガ）を築いた。"],
+["He died at about eighty near Kushinagar. His last words are often given as an encouragement: all conditioned things pass away, so strive on with care. Whether every detail of this life story is historical is impossible to know, but it has shaped how hundreds of millions of people understand the path he taught.",
+ "彼は80歳ごろ、クシナガラの近くで亡くなった。最後の言葉は、しばしば励ましの言葉として伝えられる。条件によってつくられたものはすべて過ぎ去る。だから怠ることなく努めよ、と。この生涯の物語の細部がすべて史実かどうかは知りようがない。だが、それは何億もの人々が彼の説いた道を理解するしかたを形づくってきた。"]],
+qs:[
+{q:"Why did Suddhodana keep his son inside the palace, according to tradition?",c:["He hoped his son would become a great king, not a religious teacher.","He wanted his son to study meditation in private.","He feared the Shakya clan would harm his son.","He believed suffering could be removed by pleasure."],a:0,
+ ex:"hoping that his son would become a great king rather than a religious teacher。A rather than B は「BよりもむしろA」。"},
+{q:"What did Siddhartha do when meditation under teachers and extreme fasting did not work?",c:["He ate some food, recovered, and meditated under a tree.","He returned to the palace and became king.","He fasted even more strictly than before.","He gave up the search for freedom from suffering."],a:0,
+ ex:"he accepted a bowl of food, regained his strength, and sat down to meditate under a tree。苦行を捨てて体力を戻した＝中道につながる場面。"},
+{q:"Choose the word that best fills the blank: \"( ) neither path brought the freedom he sought, he accepted a bowl of food.\"",c:["When","Unless","Whether","Despite"],a:0,
+ ex:"【語法】「どちらの道も自由をもたらさなかったとき」と時を表すので接続詞 When。Despite は前置詞で節をとれない。Unless（〜しない限り）は意味が合わない。"},
+{q:"What is the author's view of the traditional life story in paragraph 5?",c:["Its historical details cannot all be confirmed, but it has been very influential.","It is completely accurate in every detail.","It was invented recently and has little influence.","It shows that the Buddha never left the palace."],a:0,
+ ex:"Whether every detail ... is historical is impossible to know, but it has shaped ...。史実かどうかはわからないが、影響は大きい、という二段の評価。"},
+{q:"【倫理】本文に出てくる地名と出来事の組合せとして正しいものはどれか。",c:["ブッダガヤ：悟り／サールナート（鹿野苑）：初めての説法","ブッダガヤ：誕生／クシナガラ：悟り","ルンビニー：初めての説法／サールナート：入滅","クシナガラ：誕生／ブッダガヤ：初めての説法"],a:0,jp:1,
+ ex:"四大聖地は、ルンビニー（誕生）・ブッダガヤ（成道）・サールナート（初転法輪）・クシナガラ（入滅）。最初の説法を初転法輪という。"}],
+kjs:[
+{t:'和訳',q:'第2段落の下線部を和訳せよ。',u:"he began to ask what could free human beings from suffering",
+ m:'彼は、何が人間を苦しみから解き放つことができるのかを問い始めた。',
+ el:['began to ask を「問い始めた」と訳している','what が主語の間接疑問（何が〜できるのか）として訳している','free A from B（AをBから解き放つ）を訳している']},
+{t:'指示語',q:'第3段落の下線部 neither path の two paths（二つの道）とは何か。本文に即して40字以内の日本語で説明せよ。',u:'neither path',
+ m:'有名な師のもとで瞑想を学ぶ道と、極端な断食をする苦行の道。',
+ el:['有名な師のもとでの瞑想を挙げている','極端な断食（苦行）を挙げている','二つを並べて40字以内に収めている']},
+{t:'内容説明',q:'第5段落で、筆者はブッダの生涯の物語をどのように評価しているか。本文に即して60字以内の日本語で説明せよ。',u:"Whether every detail of this life story is historical is impossible to know, but it has shaped how hundreds of millions of people understand the path he taught.",
+ m:'細部がすべて史実かどうかは確かめられないが、何億もの人々が彼の教えを理解するしかたを形づくってきたと評価している。',
+ el:['細部が史実かどうかはわからない、という留保','それでも多くの人の教えの理解を形づくってきた、という評価','二つを but の関係（逆接）でつないでいる']}],
+pts:[
+["構文","Tradition says that ...／the story goes, ...","伝記で「言い伝え」を示す言い方。the story goes は挿入句で「話によれば」。事実と伝承を区別して読む。"],
+["語法","hoping that his son would become a great king rather than a religious teacher","A rather than B は「BよりもむしろA」。分詞構文 hoping ～ は理由・付帯状況を表し、主語は his father。"],
+["構文","Whether every detail of this life story is historical is impossible to know","主語は Whether ～ historical という名詞節。2つ目の is が述語動詞。長い主語の切れ目を見つける。"],
+["倫理","四門出遊・出家・苦行の放棄・成道・初転法輪・入滅","共テでは四大聖地と出来事の対応、「苦行も快楽も捨てた（中道）」が問われる。年代は諸説あるので、本文でも断定していない。"]],
+vocab:[["clan","氏族・部族"],["tradition","伝承"],["wandering","遍歴の・さすらう"],["seeker","求道者"],["regain","取り戻す"],["attain","達成する・得る"],["disciple","弟子"],["strive","努力する"]]},
+
+{id:'e2b',who:'buddha',kind:'idea',f:'india',title:'The Parable of the Poisoned Arrow',sub:'ブッダ：毒矢のたとえと無記',
+paras:[
+["A monk named Malunkyaputta was troubled because the Buddha had never answered certain questions. Is the world eternal or not? Is it infinite or finite? Does an awakened person exist after death? He decided that unless the Buddha gave him clear answers, he would give up the religious life.",
+ "マールンキヤプッタという修行僧は、ブッダがある種の問いに一度も答えなかったことに悩んでいた。世界は永遠か、そうでないか。世界は無限か、有限か。悟った人は死後も存在するのか。彼は、ブッダがはっきり答えてくれないなら修行の生活をやめようと決めた。"],
+["The Buddha answered with a parable. Suppose a man has been shot with a poisoned arrow, and a doctor comes to treat him. The man says, \"I will not let you remove the arrow until I know who shot it, what family he came from, whether he was tall or short, and what kind of bow he used.\" The man would die, the Buddha said, before he learned all these things.",
+ "ブッダはたとえ話で答えた。ある人が毒矢で射られ、医者が手当てに来たとしよう。その人は言う。「誰が射たのか、どんな家の出か、背が高いか低いか、どんな弓を使ったのかがわかるまで、矢を抜かせはしない」と。そんなことをすべて知る前に、その人は死んでしまうだろう、とブッダは言った。"],
+["The questions that troubled the monk are like these. Whatever the answers may be, there is still birth, aging, sickness, death, and grief, and it is the ending of these that the Buddha teaches. Such speculation does not lead to calm, insight, or awakening. Therefore, he explained, he had left those questions unanswered and had taught instead suffering, its cause, its ending, and the path to its ending.",
+ "修行僧を悩ませた問いは、これと同じである。答えがどうであれ、生・老・病・死、そして悲しみはやはりあり、ブッダが説くのはそれらを終わらせることなのだ。そのような思弁は、心の静けさにも、洞察にも、悟りにも通じない。だから自分はそれらの問いに答えずにおき、そのかわりに苦しみ・その原因・その消滅・消滅に至る道を説いたのだ、と彼は説明した。"],
+["This attitude is sometimes compared to that of a physician. A doctor first identifies the illness, then its cause, then confirms that a cure is possible, and finally prescribes treatment. The Four Noble Truths follow the same order. The Buddha was less interested in building a complete picture of the universe than in showing a practical way out of suffering.",
+ "この態度は、しばしば医者の態度にたとえられる。医者はまず病気を見きわめ、次にその原因を突き止め、治せることを確かめ、最後に治療法を処方する。四つの聖なる真理（四諦）も同じ順序をたどっている。ブッダは、宇宙の完全な見取り図をつくることよりも、苦しみから抜け出す実践的な道を示すことに関心があった。"],
+["Some modern readers see this as a warning against endless debate when action is needed. Others point out that the Buddha did teach difficult ideas, such as dependent arising and non-self. The parable does not reject thinking; it asks what kind of thinking helps us live and die well.",
+ "現代の読者の中には、行動が必要なときに果てしない議論にふけることへの戒めと受け取る人もいる。一方で、ブッダは縁起や無我といった難しい考えも説いたと指摘する人もいる。このたとえは考えること自体を否定しているのではない。どのような考え方が、私たちがよく生き、よく死ぬことに役立つのかを問うているのである。"]],
+qs:[
+{q:"Why was Malunkyaputta ready to give up the religious life?",c:["The Buddha had not answered certain questions about the world and death.","He had been shot with a poisoned arrow.","He disagreed with the Four Noble Truths.","He wanted to become a doctor instead."],a:0,
+ ex:"第1段落。世界は永遠か・無限か・悟った人は死後も存在するか、という問いにブッダが答えなかったため。毒矢はたとえ話の中の出来事。"},
+{q:"What is the point of the parable of the poisoned arrow?",c:["Seeking answers to such questions before acting can be fatal and useless.","Doctors should always find out who caused an injury.","People should learn about bows and arrows.","Poison is the main cause of human suffering."],a:0,
+ ex:"矢を抜く前に射た人のことを全部知ろうとすれば死んでしまう。苦しみを取り除く前に形而上の問いの答えを求めることも同じだ、というたとえ。"},
+{q:"Choose the word that best fills the blank: \"Whatever the answers may be, there is still birth, aging, sickness, death, and grief, and it is the ending of these ( ) the Buddha teaches.\"",c:["that","what","which it","when"],a:0,
+ ex:"【語法】it is A that ～ の強調構文。the ending of these（それらを終わらせること）を強調している。what は it is ～ that の that の代わりには使えない。"},
+{q:"According to paragraph 4, why is the Buddha's attitude compared to that of a physician?",c:["Both move from identifying a problem and its cause to offering a cure.","Both refuse to answer any questions from patients.","Both care mainly about the structure of the universe.","Both believe that illness cannot be cured."],a:0,
+ ex:"病気→原因→治る→治療法、という医者の順序が、苦→集（原因）→滅→道という四諦の順序と同じだから。"},
+{q:"【倫理】世界は永遠かといった形而上学的な問いに、ブッダが答えなかった態度を何というか。",c:["無記","無我","無常","無明"],a:0,jp:1,
+ ex:"答えずに置いておくこと（捨て置くこと）を無記という。無我（固定した自己はない）・無常（すべては移り変わる）は教えの中身、無明は真理を知らない根本の無知。"}],
+kjs:[
+{t:'和訳',q:'第4段落の下線部を和訳せよ。',u:"The Buddha was less interested in building a complete picture of the universe than in showing a practical way out of suffering.",
+ m:'ブッダは、宇宙の完全な見取り図をつくることよりも、苦しみから抜け出す実践的な道を示すことに関心があった。',
+ el:['less A than B を「AよりもBに（関心があった）」と比較の向きを正しく訳している','building a complete picture of the universe（宇宙の完全な像をつくること）を訳している','a practical way out of suffering（苦しみから抜け出す実践的な道）を訳している']},
+{t:'指示語',q:'第3段落の下線部 Such speculation とは、どのような思弁か。本文に即して40字以内の日本語で具体的に説明せよ。',u:'Such speculation',
+ m:'世界は永遠か無限か、悟った人は死後も存在するかといった問いをめぐる思弁。',
+ el:['世界は永遠か（有限か無限か）という問いに触れている','悟った人が死後も存在するかという問いに触れている','「答えの出ない問いをめぐる思い巡らし」の形で40字以内にまとめている']},
+{t:'内容説明',q:'第5段落の下線部 The parable does not reject thinking について、筆者はこのたとえ話が何を問うていると考えているか。本文に即して60字以内の日本語で説明せよ。',u:'The parable does not reject thinking; it asks what kind of thinking helps us live and die well.',
+ m:'考えること自体を否定するのではなく、どのような考え方が私たちがよく生き、よく死ぬことに役立つのかを問うている。',
+ el:['考えること自体は否定していない','どのような考え方が役に立つのか、を問うている','よく生き、よく死ぬことに役立つ、という基準まで書いている']}],
+pts:[
+["構文","I will not let you remove the arrow until I know who shot it, ...","not A until B は「BするまでAしない（Bして初めてAする）」。let＋目的語＋原形は「〜させる」。"],
+["語法","it is the ending of these that the Buddha teaches","強調構文 it is A that ～。もとの文は the Buddha teaches the ending of these。teaches の目的語が前に出ている。"],
+["構文","was less interested in A than in B","less ～ than は劣等比較。「AよりBに関心がある」と訳すと自然。in が2回くり返されて A と B が並ぶ。"],
+["倫理","無記・四諦（医者のたとえ）・縁起・無我","共テでは「ブッダは形而上の問いに答えなかった」「四諦は苦→集→滅→道」の順が問われる。無記と無我・無常・無明の取り違えに注意。"]],
+vocab:[["eternal","永遠の"],["infinite","無限の"],["parable","たとえ話"],["speculation","思弁・推測"],["insight","洞察"],["identify","見きわめる・特定する"],["prescribe","処方する"],["non-self","無我"]]}
+];
+/* 既存の思想の長文に足す記述（和訳・指示語） */
+const ENGKJ={
+e1:[{t:'和訳',q:'第3段落の下線部を和訳せよ。',u:"he led people to see contradictions in their own beliefs about courage, justice, or virtue",
+ m:'彼は、人々が勇気や正義や徳についての自分自身の考えの中にある矛盾に気づくよう導いた。',
+ el:['lead A to ～ を「Aを～するよう導く・Aに～させる」と訳している','contradictions in their own beliefs（自分自身の考えの中の矛盾）を訳している','about courage, justice, or virtue（勇気・正義・徳について）を落とさず訳している']},
+ {t:'指示語',q:'第3段落の下線部 This awareness of one\'s own ignorance とは、具体的にどのような自覚か。第2段落の内容に即して40字以内の日本語で説明せよ。',u:"This awareness of one's own ignorance",
+ m:'自分は大切なことを何も知らず、知らないことを知っているとも思っていないという自覚。',
+ el:['大切なことを何も知らない、という自覚','知らないことを知っているとは思わない（思い込みがない）点','40字以内にまとめている']}],
+e2:[{t:'和訳',q:'第3段落の下線部を和訳せよ。',u:"Nothing exists by itself or stays the same forever; all things change, and there is no fixed, permanent self.",
+ m:'それ自体だけで存在するものも、永遠に同じままのものもない。すべてのものは移り変わり、固定した永続的な自己というものはない。',
+ el:['Nothing ～ or ～ の否定が2つの動詞（exists／stays）にかかることを訳している','all things change（すべては移り変わる）を訳している','no fixed, permanent self（固定した永続的な自己はない）を訳している']},
+ {t:'指示語',q:'第2段落の下線部 the two extremes（二つの極端）とは何か。本文に即して30字以内の日本語で説明せよ。',u:'the two extremes',
+ m:'快楽にふける生活と、厳しい苦行で自分を痛めつける生活。',
+ el:['快楽の生活を挙げている','自分を痛めつける苦行の生活を挙げている','30字以内に収めている']}]
+};
+/* 人物ごとのセット（人生→思想→思想） */
+const ENGSET=[['socrates','ソクラテス',['e1L','e1','e1b']],['buddha','ブッダ',['e2L','e2','e2b']],['mencius','孟子',['e3']],['kant','カント',['e4']],['mill','ベンサムとミル',['e5']],['rawls','ロールズ',['e6']]];
+
 /* ========== 英語長文（倫理）コーナー ========== */
 const ENG=(()=>{
-  let cur=null; // {p, order:[[...]], pick:[], t0, done, sec, kj, kjOpen, kjChk}
+  /* 既存の長文に記述を合わせ、人物セットの長文を足す */
+  ENGP.forEach(p=>{ if(!p.kjs){ p.kjs=(ENGKJ[p.id]||[]).concat(p.kj?[{t:'内容説明',...p.kj}]:[]); } if(!p.kind) p.kind='idea'; });
+  ENGX.forEach(p=>{ if(!ENGP.some(x=>x.id===p.id)) ENGP.push(p); });
+  const BYID=Object.fromEntries(ENGP.map(p=>[p.id,p]));
+  const SETS=ENGSET.map(([k,n,ids])=>({k,n,ps:ids.map(i=>BYID[i]).filter(Boolean)}));
+  let cur=null; // {p, order, pick, t0, done, sec, kj:[], open:[], chk:[[]], ai:[]}
   const st=()=>{ store.eng=store.eng||{}; return store.eng; };
   const words=p=>p.paras.reduce((n,x)=>n+x[0].split(/\s+/).filter(Boolean).length,0);
   const mins=p=>Math.max(1,Math.round(words(p)/120));
   const fname=p=>(FMAP[p.f]&&FMAP[p.f].name)||'';
   const fmtSec=s=>Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒';
+  const kindName=(p,i)=>p.kind==='life'?'人生':'思想';
+  const lim=q=>{ const m=String(q).match(/(\d+)字以内/); return m?+m[1]:0; };
+  const cnt=s=>[...String(s||'').replace(/\s/g,'')].length;
   let tick=0;
+  /* --- AI添削：claude.ai で開いたときだけ（ページからClaudeに頼む）。GitHub版では依頼文をコピーする --- */
+  let SAMPLE=null;
+  (async()=>{ try{ if(window.claude&&window.claude.use){ SAMPLE=await window.claude.use('sample'); if(SAMPLE&&view==='eng'&&cur){ const y=window.scrollY; render(); window.scrollTo({top:y}); } } }catch(e){ SAMPLE=null; } })();
+  function promptFor(p,k,ans){
+    const K=p.kjs[k], para=p.paras.find(x=>x[0].includes(K.u))||p.paras.find(x=>x[0].includes(K.u.slice(0,30)))||null, L=lim(K.q);
+    return `あなたは慶應義塾大学医学部の英語（記述）の採点者です。受験生の答案を添削してください。
+【英文の題】${p.title}
+【下線部を含む段落】
+${para?para[0]:p.paras.map(x=>x[0]).join('\n')}
+【設問（${K.t}）】${K.q}
+【下線部】${K.u}
+【模範解答】${K.m}
+【採点の要素】
+${K.el.map((e,i)=>`${i+1}. ${e}`).join('\n')}
+【答案】${ans||'（未記入）'}${L?`\n【字数】答案は${cnt(ans)}字（制限${L}字以内）`:''}
+
+次の4項目を、日本語の常体で、簡潔に書いてください。見出しは【】で囲むこと。
+【点数】10点満点で何点か。採点の要素ごとに、満たしているか（○・△・×）と理由を1行ずつ。
+【よい点】
+【直すべき点】訳し漏れ、指示語の取り違え、語法・構文の誤り、字数の超過や不足を必ず点検し、該当するものを具体的に挙げる。
+【書き直した答案】受験生の答案をできるだけ生かして直す。字数制限があれば必ず守る。`;
+  }
+  async function aiGrade(k){
+    const p=cur.p, A=cur.ai[k]={busy:true,text:'',err:''}; paintAI(k);
+    try{ const r=await SAMPLE(promptFor(p,k,cur.kj[k]),{modelTier:'default',cache:false,onText:({text})=>{ A.text=text; paintAI(k); }}); A.text=r&&r.text||A.text; }
+    catch(e){ A.err=e&&e.code==='not_granted'?'Claudeへの依頼が許可されなかった。下の「添削の依頼文をコピー」を使う。':e&&e.code==='rate_limited'?'今は依頼が多すぎる。少し待ってからもう一度押す。':'添削を受け取れなかった（'+((e&&e.code)||'エラー')+'）。'; if(e&&e.code==='not_granted') SAMPLE=null; }
+    A.busy=false; paintAI(k);
+  }
+  function paintAI(k){
+    const box=document.getElementById('en-ai-'+k), A=cur&&cur.ai[k]; if(!box||!A) return;
+    box.hidden=false; const t=box.querySelector('.en-ai-t'), e=box.querySelector('.en-ai-e');
+    t.textContent=A.text||(A.busy?'添削中…':''); e.textContent=A.err||'';
+    const b=document.getElementById('en-aib-'+k); if(b){ b.disabled=A.busy; b.textContent=A.busy?'添削中…':'AIに添削してもらう'; }
+  }
+  async function copyPrompt(k,btn){
+    const s=promptFor(cur.p,k,cur.kj[k]);
+    try{ await navigator.clipboard.writeText(s); btn.textContent='コピーした。Claudeに貼り付けて送る'; }
+    catch(e){ const ta=document.getElementById('en-cp-'+k); if(ta){ ta.hidden=false; ta.value=s; ta.select(); } btn.textContent='下の文を選択した。長押しでコピーする'; }
+  }
   /* --- 読み上げ（ブラウザの音声合成。使えなければボタンを出さない） --- */
   const SP=(()=>{ try{ return ('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined'?window.speechSynthesis:null; }catch(e){ return null; } })();
   let spk={on:false,i:-1,rate:1};
@@ -7272,29 +7502,35 @@ const ENG=(()=>{
       try{ SP.speak(u); }catch(e){ spk.on=false; mark(); } };
     next(from||0);
   }
+  /* --- 一覧（人物ごとのセット） --- */
   function list(){
-    stop(); const S=st(), done=ENGP.filter(p=>S[p.id]).length;
-    $('#main').innerHTML=`<section class="panel"><p class="note">倫理の思想家を題材にした英語の長文（オリジナル）。1題約300語。英語で答える4問、倫理の知識をつなぐ1問、日本語で答える記述問題（東大・慶應型）が1問ずつある。答え合わせのあとに<b>全文和訳</b>と<b>ポイント解説</b>（構文・語彙・倫理）が出る。${SP?'英文は読み上げもできる。':''}目安は1分120語。</p>
-      <div class="gen-kpi"><div><b>${done}</b><span>解いた題</span></div><div><b>${ENGP.length}</b><span>全題数</span></div><div><b>${ENGP.reduce((n,p)=>n+words(p),0)}</b><span>総語数</span></div></div></section>
-      <section class="panel"><div class="dlist">${ENGP.map((p,i)=>{ const r=S[p.id]; return `<button class="zc" data-e="${i}" style="--cc:${fieldColor(p.f)}"><span class="zn">${i+1}</span><span class="zt"><b>${esc(p.title)}</b><small>${esc(p.sub)}・${words(p)}語・目安${mins(p)}分${r&&r.k!=null?`・記述${r.k}/${p.kj.el.length}`:''}</small></span><span class="zr${r&&r.b<3?' low':''}">${r&&r.b!=null?r.b+'/5':'—'}</span></button>`; }).join('')}</div></section>`;
-    document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>start(ENGP[+b.dataset.e]));
+    stop(); const S=st(), all=SETS.flatMap(s=>s.ps), done=all.filter(p=>S[p.id]).length, nk=all.reduce((n,p)=>n+p.kjs.length,0);
+    $('#main').innerHTML=`<section class="panel"><p class="note">倫理の思想家を題材にした英語の長文（すべて書き下ろし）。1人につき3本で1セット：①その人の人生（伝記）②③思想。1本約300語。英語で答える4問（うち1問は語法）、倫理の知識をつなぐ1問、日本語で答える記述（下線部和訳・指示語の内容説明・内容説明）がある。答え合わせのあとに<b>全文和訳</b>と<b>ポイント解説</b>が出る。${SP?'英文は読み上げもできる。':''}伝記の年や出来事は資料で確かめ、言い伝えは本文でもそう書いている。</p>
+      <div class="gen-kpi"><div><b>${done}</b><span>解いた本数</span></div><div><b>${all.length}</b><span>全本数</span></div><div><b>${nk}</b><span>記述の数</span></div></div></section>
+      ${SETS.map(s=>`<section class="panel"><div class="row" style="justify-content:space-between"><h2>${esc(s.n)}</h2><span class="note">${s.ps.length}/3本${s.ps.length<3?'（残りは準備中）':''}</span></div>
+        <div class="dlist">${s.ps.map((p,i)=>{ const r=S[p.id], ks=r&&r.ks?Object.values(r.ks).reduce((a,b)=>a+b,0):null, km=p.kjs.reduce((a,k)=>a+k.el.length,0);
+          return `<button class="zc" data-e="${esc(p.id)}" style="--cc:${fieldColor(p.f)}"><span class="zn">${i+1}</span><span class="zt"><b>${esc(p.title)}</b><small>${kindName(p)}・${esc(p.sub)}・${words(p)}語・記述${p.kjs.length}問${ks!=null?`（${ks}/${km}）`:''}</small></span><span class="zr${r&&r.b!=null&&r.b<3?' low':''}">${r&&r.b!=null?r.b+'/5':'—'}</span></button>`; }).join('')}</div></section>`).join('')}`;
+    document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>start(BYID[b.dataset.e]));
   }
   function start(p){
-    stop();
-    cur={p,order:p.qs.map(q=>shuffle(q.c.map((_,i)=>i))),pick:p.qs.map(()=>-1),t0:Date.now(),done:false,sec:0,kj:'',kjOpen:false,kjChk:p.kj.el.map(()=>false)};
+    stop(); const r=st()[p.id]||{};
+    cur={p,order:p.qs.map(q=>shuffle(q.c.map((_,i)=>i))),pick:p.qs.map(()=>-1),t0:Date.now(),done:false,sec:0,
+      kj:p.kjs.map(()=>''),open:p.kjs.map(()=>false),chk:p.kjs.map(k=>k.el.map(()=>false)),ai:[]};
     render(); window.scrollTo({top:0});
   }
   function kjHTML(p){
-    const K=p.kj, n=[...cur.kj.replace(/\s/g,'')].length, lim=(K.q.match(/(\d+)字以内/)||[])[1];
-    return `<section class="panel"><h2>記述問題（東大・慶應型）</h2><p class="qtext jp">${esc(K.q)}</p>
+    return `<section class="panel"><h2>記述問題（慶應・東大型）</h2><p class="note">下線部和訳は訳し漏れ、指示語の問題は「何を指すか」を前の文から具体的に、内容説明は字数を守る。書いたら模範解答と採点の要素で自己採点する。${SAMPLE?'「AIに添削してもらう」でClaudeが10点満点で添削する。':'添削の依頼文をコピーして、Claudeに貼り付ければ添削してもらえる。'}</p>
+    ${p.kjs.map((K,k)=>{ const L=lim(K.q), n=cnt(cur.kj[k]);
+      return `<div class="ana en-kj"><p class="qtext jp"><span class="tag kind">${esc(K.t)}</span> 記述${k+1}　${esc(K.q)}</p>
       <p class="en-u"><span class="label">下線部</span> <span class="en-snt">${esc(K.u)}</span></p>
-      <textarea id="en-kj" rows="4" placeholder="ここに日本語で書く。書き終えたら下のボタンで模範解答と照らし合わせる。">${esc(cur.kj)}</textarea>
-      <p class="note" id="en-kjn">${n}字${lim?` / ${lim}字以内`:''}</p>
-      ${cur.kjOpen?`<div class="sx"><p><span class="tag kind">模範解答</span></p><p>${esc(K.m)}</p></div>
-        <span class="label">採点の要素（入っていればチェックする）</span>
-        <div class="ana">${K.el.map((e,i)=>`<label class="chk"><input type="checkbox" data-k="${i}" ${cur.kjChk[i]?'checked':''}> ${esc(e)}</label>`).join('')}</div>
-        <p class="note" id="en-kjs">自己採点 ${cur.kjChk.filter(Boolean).length} / ${K.el.length}。要素がそろっていれば、言い回しは模範解答と違ってよい。</p>`
-      :`<button class="btn" id="en-kjo">模範解答と採点の要素を見る</button>`}
+      <textarea id="en-kj-${k}" data-kj="${k}" rows="3" placeholder="ここに日本語で書く">${esc(cur.kj[k])}</textarea>
+      <p class="note${L&&n>L?' warn':''}" id="en-kjn-${k}">${n}字${L?` / ${L}字以内`:''}</p>
+      <div class="row">${SAMPLE?`<button class="btn btn-primary" id="en-aib-${k}" data-ai="${k}">AIに添削してもらう</button>`:''}<button class="btn" data-cp="${k}">添削の依頼文をコピー</button>${cur.open[k]?'':`<button class="btn" data-op="${k}">模範解答と採点の要素</button>`}</div>
+      <textarea id="en-cp-${k}" rows="4" hidden readonly></textarea>
+      <div class="sx en-ai" id="en-ai-${k}" hidden><p><span class="tag kind">AI添削</span></p><div class="en-ai-t"></div><p class="warn en-ai-e"></p><p class="note">AIの添削は目安。採点の要素と見比べて使う。</p></div>
+      ${cur.open[k]?`<div class="sx"><p><span class="tag kind">模範解答</span></p><p>${esc(K.m)}</p></div>
+        <div class="ana">${K.el.map((e,i)=>`<label class="chk"><input type="checkbox" data-ck="${k}-${i}" ${cur.chk[k][i]?'checked':''}> ${esc(e)}</label>`).join('')}</div>
+        <p class="note" id="en-kjs-${k}">自己採点 ${cur.chk[k].filter(Boolean).length} / ${K.el.length}</p>`:''}</div>`; }).join('')}
     </section>`;
   }
   function render(){
@@ -7302,7 +7538,7 @@ const ENG=(()=>{
     const all=cur.pick.every(x=>x>=0), ok=D?cur.pick.filter((x,i)=>cur.order[i][x]===p.qs[i].a).length:0;
     $('#main').innerHTML=`<section class="panel eng">
       <div class="row" style="justify-content:space-between"><button class="chip" id="en-back">← 英語長文の一覧</button><span class="note xr-tm" id="en-tm"></span></div>
-      <div><span class="label">${esc(fname(p))}・${words(p)}語・目安${mins(p)}分</span><h2 class="en-ttl">${esc(p.title)}</h2><p class="note">${esc(p.sub)}</p></div>
+      <div><span class="label">${kindName(p)}・${esc(fname(p))}・${words(p)}語・目安${mins(p)}分</span><h2 class="en-ttl">${esc(p.title)}</h2><p class="note">${esc(p.sub)}</p></div>
       ${SP?`<div class="row en-tts"><button class="btn" id="en-say">▶ 英文を読み上げる</button><div class="seg" role="group" aria-label="読み上げの速さ">${[[0.8,'ゆっくり'],[1,'ふつう'],[1.2,'はやい']].map(([r,t])=>`<button data-rate="${r}" aria-pressed="${spk.rate===r}">${t}</button>`).join('')}</div></div><p class="note">段落の番号を押すと、その段落から読み上げる。</p>`:''}
       ${D?`<div class="rk-me"><span>正解 <b>${ok}</b> / 5</span><span>${fmtSec(cur.sec)}${cur.sec>=30?`・1分${Math.round(words(p)/cur.sec*60)}語`:''}</span></div>`:''}
       <div class="en-text">${p.paras.map((x,i)=>`<p><button class="en-pn" data-say="${i}" aria-label="第${i+1}段落から読み上げる" ${SP?'':'disabled'}>${i+1}</button>${esc(x[0])}</p>${D?`<details class="more en-ja"><summary>第${i+1}段落の和訳</summary><p>${esc(x[1])}</p></details>`:''}`).join('')}</div>
@@ -7315,20 +7551,24 @@ const ENG=(()=>{
         :`<button class="btn btn-primary btn-big" id="en-go" ${all?'':'disabled'}>${all?'答え合わせ':'5問すべて選ぶと答え合わせできる'}</button>`}</section>
     ${kjHTML(p)}
     ${D?`<section class="panel"><h2>全文和訳</h2><div class="en-tr">${p.paras.map((x,i)=>`<p><span class="en-pn">${i+1}</span>${esc(x[1])}</p>`).join('')}</div></section>
-    <section class="panel"><h2>ポイント解説</h2>${p.pts.map(([k,h,b])=>`<div class="sx"><p><span class="tag kind">${esc(k)}</span> <b class="${k==='構文'?'en-snt':''}">${esc(h)}</b></p><p class="note">${esc(b)}</p></div>`).join('')}
+    <section class="panel"><h2>ポイント解説</h2>${p.pts.map(([k,h,b])=>`<div class="sx"><p><span class="tag kind">${esc(k)}</span> <b class="${k==='構文'||k==='語法'?'en-snt':''}">${esc(h)}</b></p><p class="note">${esc(b)}</p></div>`).join('')}
       <span class="label">語彙</span><dl class="gen-kv en-vc">${p.vocab.map(([e,j])=>`<dt>${esc(e)}</dt><dd>${esc(j)}</dd>`).join('')}</dl></section>`:''}`;
+    const reY=()=>{ const y=window.scrollY; render(); window.scrollTo({top:y}); };
     $('#en-back').onclick=()=>{ clearInterval(tick); stop(); cur=null; list(); window.scrollTo({top:0}); };
-    document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ const y=window.scrollY; cur.pick[+b.dataset.q]=+b.dataset.j; render(); window.scrollTo({top:y}); });
+    document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ cur.pick[+b.dataset.q]=+b.dataset.j; reY(); });
     const g=document.getElementById('en-go'); if(g) g.onclick=grade;
     const a=document.getElementById('en-again'); if(a) a.onclick=()=>start(p);
     const l=document.getElementById('en-list'); if(l) l.onclick=()=>{ stop(); cur=null; list(); window.scrollTo({top:0}); };
     const sb=document.getElementById('en-say'); if(sb) sb.onclick=()=>{ spk.on?stop():say(0); };
     document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(+b.dataset.say));
     document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{ spk.rate=+b.dataset.rate; document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(spk.on) say(Math.max(0,spk.i)); });
-    const ta=document.getElementById('en-kj'); if(ta) ta.oninput=()=>{ cur.kj=ta.value; const lim=(p.kj.q.match(/(\d+)字以内/)||[])[1], n=[...ta.value.replace(/\s/g,'')].length; const e=document.getElementById('en-kjn'); if(e){ e.textContent=n+'字'+(lim?` / ${lim}字以内`:''); e.classList.toggle('warn',!!lim&&n>+lim); } };
-    const ko=document.getElementById('en-kjo'); if(ko) ko.onclick=()=>{ const y=window.scrollY; cur.kjOpen=true; render(); window.scrollTo({top:y}); };
-    document.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{ cur.kjChk[+c.dataset.k]=c.checked; const s=cur.kjChk.filter(Boolean).length, S=st(), r=S[p.id]||{n:0}; S[p.id]={...r,k:s,t:Date.now()}; saveStore();
-      const e=document.getElementById('en-kjs'); if(e) e.textContent=`自己採点 ${s} / ${p.kj.el.length}。要素がそろっていれば、言い回しは模範解答と違ってよい。`; });
+    document.querySelectorAll('[data-kj]').forEach(ta=>ta.oninput=()=>{ const k=+ta.dataset.kj; cur.kj[k]=ta.value; const L=lim(p.kjs[k].q), n=cnt(ta.value), e=document.getElementById('en-kjn-'+k); if(e){ e.textContent=n+'字'+(L?` / ${L}字以内`:''); e.classList.toggle('warn',!!L&&n>L); } });
+    document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{ cur.open[+b.dataset.op]=true; reY(); });
+    document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>aiGrade(+b.dataset.ai));
+    document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copyPrompt(+b.dataset.cp,b));
+    document.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{ const [k,i]=c.dataset.ck.split('-').map(Number); cur.chk[k][i]=c.checked; const s=cur.chk[k].filter(Boolean).length, S=st(), r=S[p.id]||{n:0};
+      S[p.id]={...r,ks:{...(r.ks||{}),[k]:s},t:Date.now()}; saveStore(); const e=document.getElementById('en-kjs-'+k); if(e) e.textContent=`自己採点 ${s} / ${p.kjs[k].el.length}`; });
+    cur.ai.forEach((A,k)=>{ if(A) paintAI(k); });
     mark();
     const tm=$('#en-tm'), up=()=>{ if(tm) tm.textContent=D?'':'経過 '+fmtSec(Math.round((Date.now()-cur.t0)/1000)); };
     up(); if(!D) tick=setInterval(()=>{ if(!document.getElementById('en-tm')) return clearInterval(tick); up(); },1000);
@@ -7340,7 +7580,7 @@ const ENG=(()=>{
     render(); window.scrollTo({top:0});
   }
   function show(){ if(cur) render(); else list(); }
-  return {show,stop,get active(){return !!(cur&&!cur.done);}};
+  return {show,stop,promptFor,get active(){return !!(cur&&!cur.done);},get sample(){return !!SAMPLE;}};
 })();
 
 const PTITLE={eng:'英語長文',gen:'現実',practice:'演習',zk:'図鑑',dict:'辞書',rank:'ランキング',analysis:'出題分析',record:'成績',mock:'模試',garden:'育成',battle:'対戦'};
