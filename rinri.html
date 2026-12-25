@@ -732,6 +732,19 @@ body:not([data-v="practice"]) #ticker{display:none}
 .seg button{flex:1 1 auto;border:0;background:transparent;border-radius:9px;padding:7px 10px;font-weight:700;font-size:13px;color:var(--ink-2)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(15,28,51,.12)}
 @media (max-width:420px){.px-modes{grid-template-columns:1fr}}
+
+/* 英語長文 */
+.en-ttl{font-size:21px;font-weight:900;font-family:var(--f-body);letter-spacing:0}
+.en-text p,.en-tr p{margin:0 0 4px;line-height:1.9}
+.en-text p{font-size:16.5px;font-family:Georgia,"Times New Roman",serif}
+.en-text,.en-tr{display:grid;gap:10px}
+.en-pn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:900 12px/1 var(--f-body);margin-right:8px;vertical-align:2px}
+.en-ja{margin-top:-4px}.en-ja p{font-size:14px;margin-top:6px}
+.en-q+.en-q{border-top:1px dashed var(--line);padding-top:14px}
+.en-q .qtext{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.en-q .qtext.jp{font-family:var(--f-body)}
+.en-snt{font-family:Georgia,"Times New Roman",serif}
+.en-vc dt{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--ink)}
 </style>
 
 <div class="app">
@@ -4478,6 +4491,7 @@ function viewPractice(){
   <section class="panel"><span class="label">${esc(SUBJ_NAME.split('，').pop())}のモード</span>
     <div class="px-modes">
       <button class="btn" data-go="mock"><b>模試</b><small>本番形式・60分・100点（全${Object.keys(MOCKS).length}回）</small></button>
+      <button class="btn" data-go="eng"><b>英語長文</b><small>倫理が題材の英文・5問・全文和訳とポイント解説</small></button>
       <button class="btn" id="pm-stmt"><b>正誤問題</b><small>○×・4択正誤・組合せを自動で出す</small></button>
       <button class="btn" id="pm-rush"><b>名言ラッシュ</b><small>誰の言葉かを連続で当てる</small></button>
       <button class="btn" data-go="garden"><b>育成</b><small>正解するほど思想家の木が育つ</small></button>
@@ -6584,7 +6598,7 @@ const SYNC=(()=>{
     if(!o||typeof o!=='object') return 0; let n=0; const fresh=!Object.keys(store.q||{}).length;
     const byT=(a,b)=>{ for(const k in (b||{})){ if(!a[k]||(b[k]&&(b[k].t||0)>(a[k].t||0))){ a[k]=b[k]; n++; } } };
     store.q=store.q||{}; for(const k in (o.q||{})){ const a=store.q[k], b=o.q[k]; if(!a||(b.n||0)>(a.n||0)){ store.q[k]=b; n++; } }
-    MEM.st(); byT(store.mem,o.mem); byT(store.ds,o.ds); byT(store.sm,o.sm);
+    MEM.st(); store.eng=store.eng||{}; byT(store.eng,o.eng); byT(store.mem,o.mem); byT(store.ds,o.ds); byT(store.sm,o.sm);
     for(const k in (o.ex||{})){ const a=store.ex[k], b=o.ex[k]; if(!a||(a.s==null&&b.s!=null)){ store.ex[k]=b; n++; } }
     for(const k in (o.dy||{})){ const a=store.dy[k]||{}, b=o.dy[k]||{}, r={...a,...b}; for(const f in r) r[f]=Math.max(a[f]||0,b[f]||0); store.dy[k]=r; }
     if(o.pf&&(o.pf.t||0)>(store.pf.t||0)) store.pf=o.pf;
@@ -6808,7 +6822,246 @@ function viewGen(){
   on('bk-copy',async()=>{ try{ await navigator.clipboard.writeText($('#bk-t').value); $('#bk-m').textContent='コピーしました。'; }catch(e){ $('#bk-t').select(); $('#bk-m').textContent='選択しました。長押しでコピーしてください。'; } });
   on('bk-in',async()=>{ try{ const n=await SYNC.importCode($('#bk-t').value); $('#bk-m').textContent=n?`${n}件の記録を読み込みました。`:'新しく取りこむ記録はありませんでした（同じ記録がすでにあります）。'; if(n) setTimeout(()=>{ if(view==='gen'&&!XRUN.active()) viewGen(); },800); }catch(e){ $('#bk-m').textContent=e&&e.message&&/[ぁ-ん]/.test(e.message)?e.message:'読み込めませんでした。コードを最後まで貼り付けたか確かめてください。'; } });
 }
-const PTITLE={gen:'現実',practice:'演習',zk:'図鑑',dict:'辞書',rank:'ランキング',analysis:'出題分析',record:'成績',mock:'模試',garden:'育成',battle:'対戦'};
+/* ========== 英語長文（倫理） データ ========== */
+const ENGP=[
+{id:'e1',f:'greek',title:'The Gadfly of Athens',sub:'ソクラテス：無知の知と問答法',
+paras:[
+["In the marketplace of ancient Athens, a short, barefoot man spent his days asking questions. Socrates wrote no books, and most of what we know about him comes from his student Plato. Yet his way of asking questions changed the course of Western philosophy.",
+ "古代アテネの広場で、背が低く裸足の男が毎日のように問いを投げかけて過ごしていた。ソクラテスは一冊も本を書かず、彼について私たちが知っていることの大半は弟子のプラトンによる。それでも、彼の問いかけのしかたは西洋哲学の流れを変えた。"],
+["According to Plato's Apology, a friend of Socrates once asked the oracle at Delphi whether anyone was wiser than Socrates, and the oracle answered that no one was. Socrates was puzzled, because he was sure he knew nothing important. To test the oracle, he questioned politicians, poets, and craftsmen who had a reputation for wisdom. He found that they believed they knew things they did not actually know. He concluded that he was wiser only in one respect: he did not think he knew what he did not know.",
+ "プラトンの『ソクラテスの弁明』によれば、ソクラテスの友人があるとき、デルフォイの神託に「ソクラテスより賢い者はいるか」と尋ね、神託は「いない」と答えた。ソクラテスは当惑した。自分は大切なことを何も知らないと確信していたからだ。神託を確かめるため、彼は知恵があると評判の政治家・詩人・職人に問いを重ねた。すると彼らは、実際には知らないことを知っていると思い込んでいることがわかった。彼はこう結論した。自分が賢いのはただ一点、知らないことを知っているとは思っていない点においてだ、と。"],
+["This awareness of one's own ignorance was not, for Socrates, a reason to stop thinking. It was the starting point of inquiry. Through repeated questions, he led people to see contradictions in their own beliefs about courage, justice, or virtue. His method resembled the work of a midwife: he did not give answers himself but helped others bring their own ideas into the light and examine whether they were sound.",
+ "ソクラテスにとって、自分の無知を自覚することは考えるのをやめる理由ではなく、探究の出発点だった。問いを繰り返すことで、彼は人々に、勇気や正義や徳についての自分自身の考えの中にある矛盾を気づかせた。その方法は助産師の仕事に似ていた。彼は自分で答えを与えるのではなく、相手が自分の考えを明るみに出し、それが筋の通ったものかを吟味するのを手助けしたのである。"],
+["Socrates believed that the most important task in life was to care for the soul, to make it as good as possible, rather than to pursue wealth, fame, or power. In his view, no one does wrong knowingly; people act badly because they mistake what is truly good. Knowledge of the good and virtue were therefore inseparable.",
+ "ソクラテスは、人生で最も大切な務めは、富や名声や権力を追い求めることではなく、魂に配慮すること、つまり魂をできるかぎりよいものにすることだと考えた。彼の考えでは、知っていながら悪をなす者はいない。人が悪く振る舞うのは、本当に善いものが何かを取り違えているからだ。したがって、善を知ることと徳とは切り離せないものだった。"],
+["In 399 BC, Socrates was put on trial, charged with corrupting the young and not believing in the city's gods. He refused to beg for mercy and was sentenced to death. Even then, he did not escape, though his friends offered to help him. \"The unexamined life,\" he had told the jury, \"is not worth living for a human being.\" For Socrates, to live well meant not simply to stay alive but to live justly.",
+ "紀元前399年、ソクラテスは若者を堕落させ、ポリスの神々を信じていないという罪で裁判にかけられた。彼は命乞いを拒み、死刑の判決を受けた。そのときでさえ、友人たちが手助けを申し出たにもかかわらず、彼は逃げなかった。「吟味されない生は、人間にとって生きるに値しない」と彼は陪審員たちに語っていた。ソクラテスにとって善く生きるとは、ただ生き延びることではなく、正しく生きることを意味したのである。"]],
+qs:[
+{q:"Why did Socrates question politicians, poets, and craftsmen?",c:["To test whether the oracle's answer was true.","To persuade them to become his students.","To prove that the oracle at Delphi was a liar.","To collect material for the books he was writing."],a:0,
+ ex:"第2段落 To test the oracle（神託を確かめるため）。「神託がうそだと証明するため」は言い過ぎで、本文にない。ソクラテスは本を書いていない（第1段落）。"},
+{q:"The word \"sound\" in paragraph 3 is closest in meaning to",c:["reasonable and reliable","noisy and loud","recently invented","widely popular"],a:0,
+ ex:"examine whether they were sound＝「それが筋の通ったものか吟味する」。形容詞の sound は「健全な・根拠のしっかりした」。名詞の「音」とは別の語義である。"},
+{q:"Which statement would Socrates most likely agree with?",c:["A person who truly knows what is good will not choose to do evil.","It is wise to accept the opinions of experts without question.","Gaining honor in the city is the main purpose of human life.","Since no one can know anything, inquiry is pointless."],a:0,
+ ex:"第4段落 no one does wrong knowingly（知っていて悪をなす者はいない）＝知徳合一。専門家の意見をうのみにするのは、彼が問いただした態度そのもの。名誉の追求は第4段落で否定されている。無知の自覚は「探究の出発点」なので、最後の選択肢は逆。"},
+{q:"Which is the best title for this passage?",c:["Socrates: The Philosopher Who Lived by Questioning","How the Oracle at Delphi Ruled Athens","Plato's Theory of Ideas","The Political Reforms of Ancient Athens"],a:0,
+ ex:"全段落が「問いかけによって生き、問いの姿勢を死まで貫いた」ソクラテスの話。神託は一つのエピソードにすぎない。プラトンのイデア論は本文に出てこない。"},
+{q:"【倫理】第3段落の「助産師の仕事に似た方法」を、倫理の用語で何と呼ぶか。",c:["問答法（助産術）","弁証法","帰納法","方法的懐疑"],a:0,jp:1,
+ ex:"ソクラテスの問答法は、相手に答えを教えず、問いによって相手自身に真理を生み出させるので「助産術（産婆術）」と呼ばれる。弁証法はヘーゲル（またはプラトン）、帰納法はベーコン、方法的懐疑はデカルト。"}],
+pts:[
+["構文","He concluded that he was wiser only in one respect: he did not think he knew what he did not know.","コロン（:）の後ろは前の one respect の中身の説明。what he did not know の what は「〜こと」の関係代名詞。「知らないことを知っていると思わない」＝無知の知。"],
+["構文","no one does wrong knowingly","否定の主語 no one＋動詞で「〜する人は誰もいない」。knowingly は「知っていながら」。"],
+["構文","The unexamined life is not worth living.","be worth ~ing は「〜する価値がある」。unexamined は un-＋examine（吟味する）の過去分詞で「吟味されていない」。"],
+["倫理","無知の知・問答法・魂への配慮・知徳合一","共テでは「知っていると思い込んでいる人」との違い（無知の知）と、「ただ生きるのではなく善く生きる」（『クリトン』）がよく問われる。"]],
+vocab:[["oracle","神託"],["reputation","評判"],["inquiry","探究"],["contradiction","矛盾"],["midwife","助産師"],["inseparable","切り離せない"],["corrupt","堕落させる"],["be sentenced to ~","〜の判決を受ける"]]},
+
+{id:'e2',f:'india',title:'The Middle Way',sub:'ブッダ：中道・縁起・四諦',
+paras:[
+["About 2,500 years ago, a young prince named Gautama Siddhartha lived a life of comfort in northern India. According to tradition, he left the palace after seeing an old man, a sick man, and a corpse, and realized that no one can escape aging, illness, and death. He set out to find a way to overcome suffering.",
+ "およそ2500年前、ゴータマ・シッダッタという若い王子が北インドで何不自由ない生活を送っていた。言い伝えによれば、彼は老人・病人・死者を目にして、誰も老い・病・死から逃れられないと悟り、宮殿を出た。苦しみを乗り越える道を探す旅に出たのである。"],
+["At first he practiced severe asceticism, fasting until he was almost too weak to move. Yet he did not reach the understanding he was seeking. He came to see that neither a life of pleasure nor a life of self-torture leads to liberation. This path between the two extremes is called the Middle Way.",
+ "はじめ彼は厳しい苦行に励み、ほとんど動けなくなるまで断食した。だが、求めていた悟りには至らなかった。彼は、快楽の生活も、自分を痛めつける生活も、解脱には通じないと気づくようになった。この二つの極端のあいだの道を中道という。"],
+["Sitting in meditation under a tree, he finally attained enlightenment and became the Buddha, \"the awakened one.\" At the center of his teaching is the idea that everything arises in dependence on conditions. Nothing exists by itself or stays the same forever; all things change, and there is no fixed, permanent self.",
+ "木の下で瞑想していたとき、彼はついに悟りを開き、「目覚めた者」であるブッダとなった。その教えの中心にあるのは、すべてのものは条件に依存して生じるという考えである。それ自体だけで存在するものも、永遠に同じままのものもない。すべては移り変わり、固定した不変の自己というものはない。"],
+["Why, then, do we suffer? The Buddha's answer was that we cling to things as if they were permanent and as if they belonged to us. We crave pleasure, possessions, and even our own continued existence. Suffering comes not simply from the world but from this craving and attachment, which arise from ignorance of how things really are.",
+ "それでは、なぜ私たちは苦しむのか。ブッダの答えは、私たちが物事をあたかも永遠に続き、あたかも自分のものであるかのようにしがみつくからだ、というものだった。私たちは快楽や持ち物、さらには自分が存在し続けることまでも渇望する。苦しみは単に世界から来るのではなく、この渇望と執着から来る。そして渇望と執着は、物事の本当のあり方を知らないこと（無知）から生じる。"],
+["The Four Noble Truths summarize this insight: life involves suffering; suffering has a cause, craving; suffering can cease; and there is a path to its cessation, the Eightfold Path, which includes right view, right speech, right action, and right concentration. For the Buddha, understanding the truth was inseparable from compassion. Seeing that all beings are connected and that all suffer, a wise person wishes for the happiness of others as well as of oneself.",
+ "四つの聖なる真理（四諦）は、この洞察をまとめたものである。生には苦しみがともなう。苦しみには原因、すなわち渇望がある。苦しみは消すことができる。そして、苦しみを消す道がある。それが八正道であり、正しい見解・正しい言葉・正しい行い・正しい精神統一などを含む。ブッダにとって、真理を理解することは慈悲と切り離せなかった。すべての生きものがつながり合い、みな苦しんでいると見てとった賢者は、自分の幸せだけでなく他者の幸せも願うのである。"]],
+qs:[
+{q:"What did the Buddha learn from his period of severe asceticism?",c:["Torturing the body does not by itself lead to liberation.","Fasting is the fastest way to enlightenment.","A life of pleasure is the best way to avoid suffering.","Meditation is unnecessary for those who fast."],a:0,
+ ex:"第2段落 neither a life of pleasure nor a life of self-torture leads to liberation。苦行でも快楽でもない道（中道）に気づいた。快楽の生活も否定されているので3つ目は誤り。"},
+{q:"According to paragraph 4, what is the main cause of suffering?",c:["Clinging to things as though they were permanent and our own.","The fact that the world is full of illness and death.","A lack of pleasure and possessions in daily life.","Punishment for wrong acts in a previous life."],a:0,
+ ex:"Suffering comes not simply from the world but from this craving and attachment。「世界が病と死に満ちているから」は not simply ～ で退けられた側。前世の罰は本文にない。"},
+{q:"The phrase \"cling to\" in paragraph 4 is closest in meaning to",c:["hold on tightly to","let go of","look down on","run away from"],a:0,
+ ex:"cling to ～ は「〜にしがみつく・固執する」。仏教の「執着」に当たる。let go of（手放す）は正反対。"},
+{q:"Which of the following is NOT part of the Four Noble Truths as described in the passage?",c:["Suffering is a punishment sent by the gods.","Life involves suffering.","Craving is the cause of suffering.","There is a path that leads to the end of suffering."],a:0,
+ ex:"四諦＝苦諦（生は苦）・集諦（原因は渇望）・滅諦（苦は消せる）・道諦（八正道）。神々の罰という話は出てこない。NOT を選ぶ問題は、本文と1つずつ照らし合わせて消していく。"},
+{q:"【倫理】第3段落の「すべてのものは条件に依存して生じる」という考えを何というか。",c:["縁起","梵我一如","輪廻","慈悲"],a:0,jp:1,
+ ex:"縁起は「これあるとき、かれあり」。そこから諸行無常・諸法無我が導かれる。梵我一如はウパニシャッド哲学（バラモン教）。輪廻は生まれ変わりの考え。慈悲は第5段落の他者への思いやり。"}],
+pts:[
+["構文","He came to see that neither a life of pleasure nor a life of self-torture leads to liberation.","come to see ～ は「〜がわかるようになる」。neither A nor B は「AもBも〜ない」で、動詞は B に合わせる（leads）。"],
+["構文","Suffering comes not simply from the world but from this craving and attachment, which arise from ignorance ...","not simply A but B は「単にAではなくB」。主張は B 側。, which は前の craving and attachment を説明する非制限用法。"],
+["構文","Seeing that all beings are connected ..., a wise person wishes ...","文頭の Seeing ～ は分詞構文で「〜とわかると」。主語は後ろの a wise person。"],
+["倫理","中道・縁起・四諦・八正道・慈悲","共テは「苦行も快楽も否定」「無常・無我」「慈（楽を与える）と悲（苦を除く）」の取り違えを狙う。バラモン教の梵我一如との区別も頻出。"]],
+vocab:[["asceticism","苦行"],["liberation","解放・解脱"],["extreme","極端"],["enlightenment","悟り"],["permanent","永続的な"],["crave","渇望する"],["attachment","執着"],["cessation","停止・消滅"],["compassion","慈悲・思いやり"]]},
+
+{id:'e3',f:'china',title:'A Child at the Edge of a Well',sub:'孟子：性善説と四端',
+paras:[
+["Is human nature good or bad? In ancient China, during a long period of war among rival states, thinkers argued fiercely about this question. Confucius had taught that a good society depends on people who cultivate ren, a warm concern for others, and express it through li, the proper forms of conduct. But why should people be able to become good at all?",
+ "人間の本性は善か悪か。古代中国では、諸国が争う長い戦乱の時代に、思想家たちがこの問いをめぐって激しく論じ合った。孔子は、よい社会は、他者への温かい思いやりである仁を養い、それを礼、つまりふさわしい振る舞いの形によって表す人々にかかっている、と説いていた。だが、そもそもなぜ人は善くなることができるのだろうか。"],
+["Mencius, who lived about a century after Confucius, answered that human nature is originally good. To support his claim, he offered a famous example. Suppose someone suddenly sees a small child about to fall into a well. Anyone, he said, would feel alarm and distress at that moment. This feeling does not arise because the person wants to win the friendship of the child's parents or the praise of neighbors, or because the child's cries are unpleasant. It arises spontaneously.",
+ "孔子のおよそ100年後に生きた孟子は、人間の本性はもともと善だと答えた。その主張を裏づけるために、彼は有名な例を挙げた。誰かが、小さな子どもが今にも井戸に落ちそうになっているのを突然見たとしよう。その瞬間、誰であっても、はっとして心を痛めるだろうと彼は言った。この気持ちが生じるのは、子どもの親と親しくなりたいからでも、近所の人にほめられたいからでも、子どもの泣き声が不快だからでもない。それはおのずから生じるのである。"],
+["Mencius called such feelings \"sprouts.\" Everyone has four of them: the feeling of compassion, the feeling of shame at wrongdoing, the feeling of modesty and deference, and the sense of right and wrong. These are the beginnings of the four virtues of humaneness, righteousness, propriety, and wisdom. Just as a sprout must be watered to grow into a plant, these feelings must be cultivated through effort and education.",
+ "孟子はこのような気持ちを「芽生え（端）」と呼んだ。誰もがその四つをもっている。あわれみの心、悪を恥じる心、へりくだって譲る心、正しいことと正しくないことを見分ける心である。これらは、仁・義・礼・智という四つの徳の始まりである。芽が水を与えられて草木に育たなければならないように、これらの気持ちも努力と教育によって育てられなければならない。"],
+["From this view of human nature came his political ideas. A ruler, Mencius argued, should govern not by force but by virtue, treating the people as a parent cares for children. If a ruler cruelly oppresses the people, he loses the Mandate of Heaven, and the people may rightly replace him.",
+ "この人間観から、彼の政治思想が生まれた。孟子の主張では、君主は力によってではなく徳によって治め、親が子を慈しむように民を扱うべきである。君主が民をむごく虐げるなら、その君主は天命を失い、民が彼を取り替えることは正当とされる。"],
+["Not everyone agreed. Xunzi, a later Confucian, insisted that human nature is bad and that goodness is the result of conscious effort shaped by rituals and rules. Yet both thinkers shared a belief that people can become good through learning. Their disagreement was about where goodness begins, not about whether it is possible.",
+ "誰もが賛成したわけではない。のちの儒学者である荀子は、人間の本性は悪であり、善は礼や規範によって形づくられる意識的な努力の結果だと主張した。それでも二人は、人は学ぶことによって善くなれるという信念を共有していた。二人の意見の違いは、善がどこから始まるかについてであって、善くなることができるかどうかについてではなかった。"]],
+qs:[
+{q:"Why does Mencius mention a child about to fall into a well?",c:["To show that compassion arises in people naturally, without calculation.","To warn parents about the dangers of wells in villages.","To argue that people help others only when they expect praise.","To explain why rulers must build safer villages."],a:0,
+ ex:"第2段落の最後 It arises spontaneously。親と親しくなりたい・ほめられたいといった計算からではない、と打ち消している。3つ目は本文が否定した内容そのもの。"},
+{q:"The word \"spontaneously\" in paragraph 2 is closest in meaning to",c:["without being planned or forced","after careful thought","only on rare occasions","against one's own will"],a:0,
+ ex:"spontaneously＝「自然に・おのずから」。直前で「得をしたいから」などの理由を全部否定しているので、「計算なしに自然と」と読める。"},
+{q:"Which of the following is true according to the passage?",c:["Mencius believed that the four sprouts must be developed through effort.","Mencius believed that people are born with fully developed virtues.","Xunzi denied that people can become good through learning.","Confucius was a student of Mencius."],a:0,
+ ex:"第3段落 these feelings must be cultivated through effort and education。生まれつきあるのは「芽」で、完成した徳ではない。荀子も学習で善くなれると考えた（第5段落）。孔子は孟子より約100年前の人。"},
+{q:"According to Mencius, what may happen to a ruler who cruelly oppresses the people?",c:["He loses the Mandate of Heaven and may rightly be replaced.","He becomes wiser through the practice of rituals.","He is protected by Heaven because he is the ruler.","The people must obey him whatever he does."],a:0,
+ ex:"第4段落 he loses the Mandate of Heaven, and the people may rightly replace him。徳を失った君主の交代を認めるのが易姓革命の考え。"},
+{q:"【倫理】第4段落の孟子の政治思想を表す語として最も適当なものはどれか。",c:["王道政治","法治主義","無為自然","兼愛"],a:0,jp:1,
+ ex:"徳によって民を治めるのが王道（力で治める覇道の反対）。法治主義は韓非子、無為自然は老子、兼愛（分け隔てのない愛）は墨子。性善説・四端・易姓革命とセットで覚える。"}],
+pts:[
+["構文","Suppose someone suddenly sees a small child about to fall into a well.","Suppose ～ は「〜だと仮定しよう」。be about to ～ は「今にも〜しそう」。ここでは a small child (who is) about to fall の形で child を後ろから説明している。"],
+["構文","This feeling does not arise because ..., or because ....","not ～ because ... は「…だから〜するのではない」。否定は because 以下にかかる。英語長文で読み違えやすい形だ。"],
+["構文","Their disagreement was about where goodness begins, not about whether it is possible.","A, not B は「BではなくA」。where ～ と whether ～ は名詞節で about の目的語。対比の後半が筆者の言いたいこと。"],
+["倫理","性善説・四端・四徳・王道政治・易姓革命／荀子の性悪説・礼治","四端（惻隠・羞悪・辞譲・是非）と四徳（仁・義・礼・智）の対応が頻出。荀子も「学べば善くなれる」と考えた点を落とさない。"]],
+vocab:[["rival","対立する"],["fiercely","激しく"],["cultivate","養う・育てる"],["conduct","振る舞い"],["distress","苦悩・心痛"],["deference","敬意・譲ること"],["righteousness","正義・義"],["propriety","礼儀"],["oppress","虐げる"]]},
+
+{id:'e4',f:'west1',title:'Why Not Make a False Promise?',sub:'カント：定言命法と人格の尊重',
+paras:[
+["Imagine you are in serious financial trouble and could borrow money only by promising to repay it, knowing that you will never be able to keep that promise. Would it be wrong to make the promise? Many people would answer yes, but explaining why is harder than it seems.",
+ "あなたがひどくお金に困っていて、返すと約束しなければお金を借りられず、しかもその約束は決して守れないとわかっていると想像してほしい。その約束をするのは悪いことだろうか。多くの人は「悪い」と答えるだろうが、なぜ悪いのかを説明するのは思ったより難しい。"],
+["The German philosopher Immanuel Kant offered a famous answer. He argued that the moral worth of an action does not depend on its results but on the principle, or \"maxim,\" behind it. Before acting, we should ask whether we could will that everyone act on the same maxim. If everyone made false promises whenever it was convenient, no one would believe promises anymore, and the practice of promising itself would collapse. The maxim cannot be made universal without contradicting itself, so the action is wrong.",
+ "ドイツの哲学者イマヌエル・カントは、有名な答えを示した。行為の道徳的な価値は、その結果ではなく、行為の背後にある原則、すなわち「格率」によって決まると彼は論じた。行為する前に、すべての人が同じ格率に従って行為することを自分が望めるかどうかを問うべきだ。都合のよいときにはいつでも誰もがうその約束をするなら、もう誰も約束を信じなくなり、約束という営みそのものが成り立たなくなる。この格率は、自己矛盾を起こさずに普遍化することができない。だから、その行為は悪いのである。"],
+["Kant called this test the categorical imperative. A hypothetical imperative tells us what to do if we want something: \"If you want to be trusted, be honest.\" A categorical imperative, in contrast, commands unconditionally: \"Be honest,\" whatever you happen to want. Morality, for Kant, must be of this second kind, because its demands apply to every rational being.",
+ "カントはこの基準を定言命法と呼んだ。仮言命法は、何かを望む場合に何をすべきかを告げる。「信頼されたいなら、正直であれ」というように。これに対して定言命法は、無条件に命じる。たまたま何を望んでいようと「正直であれ」と。カントにとって道徳はこの二つ目の種類でなければならない。道徳の要求は、理性をもつすべての存在に当てはまるからである。"],
+["Kant also expressed the same idea in another way: we should treat humanity, whether in ourselves or in others, always as an end and never merely as a means. Making a false promise uses the lender merely as a tool for our own purposes. Note the word \"merely.\" We rely on others all the time, on the bus driver, for example, but this is acceptable as long as we respect them as persons who have their own goals.",
+ "カントは同じ考えを別の形でも表した。自分の中の人間性であれ他人の中の人間性であれ、人間性をつねに目的として扱い、決して単に手段としてのみ扱ってはならない、と。うその約束をすることは、貸し手を単に自分の目的のための道具として使うことである。「単に」という語に注意してほしい。私たちはいつも他人を頼りにしている。たとえばバスの運転手を。だがそれは、相手を自分自身の目標をもつ人格として尊重しているかぎり、許されるのである。"],
+["For Kant, acting morally is an expression of freedom. When we follow our desires, we are pushed around by nature; when we follow a law that our own reason gives to itself, we are autonomous. A world in which every person is respected as an end in this way he called the \"kingdom of ends.\"",
+ "カントにとって、道徳的に行為することは自由の表れである。欲望に従うとき、私たちは自然に振り回されている。自分自身の理性が自らに与える法則に従うとき、私たちは自律している。このようにすべての人が目的として尊重される世界を、彼は「目的の国」と呼んだ。"]],
+qs:[
+{q:"According to Kant, the moral worth of an action depends mainly on",c:["the principle the person acts on","the amount of happiness it produces","the approval of the surrounding society","whether it follows the laws of the state"],a:0,
+ ex:"第2段落 does not depend on its results but on the principle, or \"maxim\"。結果（幸福の量）で判断するのは功利主義の考え方。カントの動機説と対比して覚える。"},
+{q:"Why is the false promise wrong in Kant's view?",c:["If everyone made such promises, promising itself would lose its meaning.","It would make the lender unhappy and angry.","The borrower might be punished by the law.","It is against the customs of the country."],a:0,
+ ex:"第2段落 the practice of promising itself would collapse ... cannot be made universal without contradicting itself。理由は「相手が不幸になるから」ではなく「普遍化すると自己矛盾するから」。"},
+{q:"Which of the following is an example of a hypothetical imperative?",c:["\"If you want to pass the exam, study every day.\"","\"Never tell a lie.\"","\"Treat every person as an end.\"","\"Act only on a maxim that everyone could follow.\""],a:0,
+ ex:"仮言命法は「もし〜したいなら…せよ」と条件つきで命じる。ほかの3つは条件のない命令で、定言命法の側。"},
+{q:"Why does the author mention a bus driver in paragraph 4?",c:["To show that relying on others is not wrong if we respect them as persons.","To give an example of using a person merely as a means.","To argue that workers should be paid more.","To show that drivers must obey the categorical imperative."],a:0,
+ ex:"Note the word \"merely.\" の直後。「頼ること」そのものは悪くなく、相手を人格として尊重していればよい、という具体例。merely（単に〜のみ）の有無が決め手になる。"},
+{q:"【倫理】第5段落の「自分自身の理性が自らに与える法則に従う」ことを、カントは何と呼んだか。",c:["自律","他律","目的の国","善意志"],a:0,jp:1,
+ ex:"自律（Autonomie）が正解。欲望や自然に振り回されるのは他律。目的の国は、すべての人が互いを目的として尊重し合う理想の共同体。善意志は、結果ではなく義務に従おうとする意志で、カントが「無条件に善い」としたもの。"}],
+pts:[
+["構文","could borrow money only by promising to repay it, knowing that ...","only by ~ing は「〜することによってのみ」。knowing that ～ は分詞構文で「〜とわかっていながら」。"],
+["構文","The maxim cannot be made universal without contradicting itself.","cannot A without B は「AすればかならずBする」（二重否定）。「普遍化すれば必ず自己矛盾する」と読む。"],
+["構文","A world in which every person is respected as an end in this way he called the \"kingdom of ends.\"","目的語が文頭に出た倒置。もとの形は He called a world in which ... \"the kingdom of ends.\"（call A B「AをBと呼ぶ」）。"],
+["倫理","動機説・格率・定言命法と仮言命法・人格（目的として扱う）・自律・目的の国","共テでは「結果ではなく動機」「単に手段としてのみでなく」の“単に”、自律と他律の区別が狙われる。功利主義（結果説）との対比も定番。"]],
+vocab:[["repay","返済する"],["moral worth","道徳的価値"],["maxim","格率（行為の方針）"],["collapse","崩壊する"],["universal","普遍的な"],["unconditionally","無条件に"],["rational","理性的な"],["autonomous","自律的な"]]},
+
+{id:'e5',f:'west1',title:'Pigs, Fools, and Socrates',sub:'ベンサムとＪ．Ｓ．ミル：量的功利主義と質的功利主義',
+paras:[
+["Should a government build a new hospital or a new park? Utilitarianism offers a simple standard for such choices: the right action is the one that produces the greatest happiness for the greatest number of people. This idea was developed by Jeremy Bentham in eighteenth-century England, when industrialization was changing society rapidly.",
+ "政府は新しい病院を建てるべきか、新しい公園を作るべきか。功利主義は、このような選択に単純な基準を示す。正しい行為とは、最大多数の人々に最大の幸福をもたらす行為である、と。この考えは18世紀イギリスで、産業化が社会を急速に変えていた時代に、ジェレミー・ベンサムによって展開された。"],
+["Bentham believed that human beings are governed by two masters, pleasure and pain. He thought that pleasures differ only in quantity, so they could be measured and added up according to such factors as their intensity and duration. Each person counts as one, and no one counts as more than one. This was a radical idea in a society divided by class, and it inspired many reforms of law and prisons.",
+ "ベンサムは、人間は快楽と苦痛という二人の主人に支配されていると考えた。快楽は量においてだけ異なるので、強さや持続時間といった要素によって測り、足し合わせることができると彼は考えた。各人は一人として数えられ、誰も一人以上には数えられない。これは階級に分かれた社会では急進的な考えであり、法律や監獄の多くの改革のきっかけとなった。"],
+["John Stuart Mill, who was raised to carry on Bentham's work, accepted the principle of utility but changed it in an important way. He argued that some pleasures are higher in quality than others. Those who have experienced both, he claimed, prefer the pleasures of the intellect, imagination, and moral feeling to merely physical ones. \"It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied.\"",
+ "ベンサムの仕事を受け継ぐように育てられたジョン・スチュアート・ミルは、功利の原理を受け入れたが、それを重要な点で変えた。彼は、ある快楽はほかの快楽よりも質が高いと論じた。両方を経験した人は、単なる身体的な快楽よりも、知性・想像力・道徳的な感情の快楽を好む、と彼は主張した。「満足した豚であるより、不満足な人間であるほうがよい。満足した愚か者であるより、不満足なソクラテスであるほうがよい。」"],
+["Mill also emphasized the role of conscience. Bentham relied mainly on external sanctions, such as punishment by law, to make people consider others' happiness. Mill added an internal sanction: the painful feeling we have when we violate our duty, which grows from our social nature and our sympathy for others.",
+ "ミルはまた、良心の役割を強調した。ベンサムは、人々に他者の幸福を考えさせるために、法による刑罰のような外的制裁に主に頼った。ミルはこれに内的制裁を加えた。義務に背いたときに感じる苦しい感情であり、それは私たちの社会的な本性と、他者への共感から育つ。"],
+["In On Liberty, Mill argued that society may interfere with an individual's freedom only to prevent harm to others. Even if a person's choices seem foolish, they should be left alone as long as they harm no one else. Critics still ask whether maximizing total happiness can justify sacrificing a minority, but Mill's ideas remain central to debates about public policy and individual rights.",
+ "『自由論』でミルは、社会が個人の自由に干渉してよいのは、他者への危害を防ぐためだけだと論じた。ある人の選択が愚かに見えても、ほかの誰にも害を与えないかぎり、それは放っておかれるべきである。幸福の総量を最大にすることが少数者を犠牲にすることを正当化できるのか、と批判する人は今もいる。それでも、ミルの考えは公共政策や個人の権利をめぐる議論の中心にありつづけている。"]],
+qs:[
+{q:"How did Bentham think pleasures differ from one another?",c:["Only in amount, so they can be measured and calculated.","Mainly in quality, so some are nobler than others.","Depending on the social class of the person.","Only in how long they last."],a:0,
+ ex:"第2段落 pleasures differ only in quantity ... intensity and duration（強さと持続時間）。質の違いを持ち込んだのはミル。持続時間は要素の一つにすぎない。"},
+{q:"What did Mill add to Bentham's version of utilitarianism?",c:["The view that pleasures differ in quality as well as quantity.","The principle of the greatest happiness of the greatest number.","The idea that each person counts as one.","The claim that law is the only effective sanction."],a:0,
+ ex:"第3段落 some pleasures are higher in quality than others。「最大多数の最大幸福」や「各人を一人と数える」はベンサムがすでに言っていた。ミルは法以外の内的制裁も加えたので、4つ目は逆。"},
+{q:"What does \"an internal sanction\" in paragraph 4 refer to?",c:["The pain of conscience we feel when we fail in our duty.","Punishment given by the courts.","Pressure from public opinion and neighbors.","Rewards promised by religion after death."],a:0,
+ ex:"コロンの後ろ the painful feeling we have when we violate our duty が定義。法の刑罰・世論・宗教は、ベンサムの言う外的制裁（政治的・道徳的・宗教的制裁）。"},
+{q:"According to On Liberty, when may society limit a person's freedom?",c:["Only when the person's action would harm others.","Whenever the person's choice seems foolish.","Whenever the majority dislikes the choice.","Whenever limiting it would increase total happiness."],a:0,
+ ex:"第5段落 only to prevent harm to others。「愚かに見えても放っておく」と続くので2つ目は逆。多数派の好みで自由を制限することは、ミルが「多数者の専制」として警戒したことだ。"},
+{q:"【倫理】第5段落でミルが示した原則を何と呼ぶか。",c:["他者危害原則","快楽計算","外的制裁","最大多数の最大幸福"],a:0,jp:1,
+ ex:"他人に危害を加えないかぎり個人の自由は制限されない、とするのが他者危害原則（危害原理）。快楽計算・外的制裁・最大多数の最大幸福は、いずれもベンサムの用語。"}],
+pts:[
+["構文","the right action is the one that produces the greatest happiness for the greatest number","the one は action の言い換え。the greatest happiness of/for the greatest number は「最大多数の最大幸福」。"],
+["構文","prefer the pleasures of the intellect ... to merely physical ones","prefer A to B は「BよりAを好む」。ones は pleasures の言い換え。"],
+["構文","It is better to be a human being dissatisfied than a pig satisfied","dissatisfied／satisfied は後ろから名詞を説明する分詞。better A than B で「BよりAがよい」。"],
+["倫理","量的功利主義（ベンサム）と質的功利主義（ミル）、外的制裁と内的制裁、他者危害原則","共テではベンサムとミルの入れ替えが最頻出。「快楽計算・制裁は外から」がベンサム、「質・良心・危害原則」がミル。"]],
+vocab:[["utilitarianism","功利主義"],["quantity","量"],["intensity","強さ"],["duration","持続（時間）"],["radical","急進的な"],["sanction","制裁"],["violate","違反する"],["interfere with ~","〜に干渉する"]]},
+
+{id:'e6',f:'west2',title:'Behind the Veil of Ignorance',sub:'ロールズ：公正としての正義',
+paras:[
+["Suppose you are asked to design the rules of a society, but with one strange condition: you do not know what position you will occupy in it. You do not know whether you will be rich or poor, healthy or disabled, or which talents, gender, or religion you will have. What rules would you choose?",
+ "ある社会のルールを設計するよう頼まれたとしよう。ただし一つ奇妙な条件がある。あなたはその社会の中で自分がどんな立場に就くのかを知らない。豊かになるのか貧しくなるのか、健康なのか障害があるのか、どんな才能や性別や宗教をもつのかもわからない。あなたはどんなルールを選ぶだろうか。"],
+["This thought experiment was proposed by the American philosopher John Rawls in A Theory of Justice (1971). He called the imaginary situation the \"original position,\" and the lack of knowledge about oneself the \"veil of ignorance.\" Behind the veil, people cannot design rules that favor themselves, because they do not know who they are. The principles they would agree on, Rawls argued, are fair.",
+ "この思考実験は、アメリカの哲学者ジョン・ロールズが『正義論』（1971年）で提示したものである。彼はこの想像上の状況を「原初状態」と呼び、自分自身についての知識がないことを「無知のヴェール」と呼んだ。ヴェールの背後では、人々は自分に有利なルールを作ることができない。自分が誰なのかを知らないからである。そこで人々が合意する原理は公正なものだ、とロールズは論じた。"],
+["Rawls believed that people in this position would choose two principles. The first guarantees equal basic liberties, such as freedom of speech and conscience, for everyone. The second allows social and economic inequalities only under two conditions: positions must be open to all under fair equality of opportunity, and inequalities must be arranged to bring the greatest benefit to the least advantaged members of society. This second condition is called the difference principle.",
+ "ロールズは、この立場にいる人々は二つの原理を選ぶだろうと考えた。第一の原理は、言論の自由や良心の自由のような基本的な自由を、すべての人に平等に保障する。第二の原理は、社会的・経済的な不平等を二つの条件のもとでだけ認める。地位が公正な機会均等のもとですべての人に開かれていること、そして不平等が社会で最も恵まれない人々に最大の利益をもたらすように取り決められていることである。この二つ目の条件を格差原理という。"],
+["Why would people choose such rules? Since anyone might turn out to be among the worst off, it is reasonable to make sure that the worst position is as good as possible. Rawls also criticized utilitarianism for this reason: maximizing the total happiness could allow the suffering of a few to be outweighed by the pleasure of many, and so it does not take seriously the distinction between persons.",
+ "なぜ人々はそのようなルールを選ぶのか。誰もが最も恵まれない人々の一人になるかもしれないのだから、最悪の立場ができるだけよいものになるようにしておくのが理にかなっているからだ。ロールズはこの理由から功利主義も批判した。幸福の総量を最大にすることは、少数の人の苦しみが多数の人の快楽によって帳消しにされることを許しかねず、したがって功利主義は一人ひとりの人格の違いを真剣に受け止めていない、と。"],
+["Rawls's theory sparked lively debate. Libertarians such as Robert Nozick argued that taxing people to help others violates their rights to what they have earned. Communitarians such as Michael Sandel objected that people are not \"unencumbered selves\" who can choose principles apart from their communities. Still, the question Rawls raised, what would be fair if we did not know who we would be, remains a powerful tool for thinking about justice.",
+ "ロールズの理論は活発な論争を巻き起こした。ロバート・ノージックのようなリバタリアンは、他人を助けるために人々に課税することは、自分が稼いだものに対する権利を侵害すると論じた。マイケル・サンデルのようなコミュニタリアンは、人間は共同体から切り離して原理を選べる「負荷なき自己」ではない、と反論した。それでも、ロールズが投げかけた問い、すなわち自分が誰になるかわからないとしたら何が公正か、という問いは、正義を考えるための強力な道具でありつづけている。"]],
+qs:[
+{q:"What is the purpose of the \"veil of ignorance\"?",c:["To prevent people from choosing rules that favor themselves.","To keep ordinary citizens ignorant of politics.","To hide the government's decisions from the public.","To make sure that only experts design the rules."],a:0,
+ ex:"第2段落 Behind the veil, people cannot design rules that favor themselves。ignorance を「市民を無知にしておく」と読むのは誤り。自分の立場を知らないから公平になる、という仕掛けである。"},
+{q:"According to the difference principle, social and economic inequalities are allowed only if",c:["they bring the greatest benefit to the least advantaged","everyone receives exactly the same income","a majority of citizens votes for them","they increase the total wealth of society"],a:0,
+ ex:"第3段落 inequalities must be arranged to bring the greatest benefit to the least advantaged。不平等をまったく認めないわけではない（2つ目は誤り）。総量を増やせばよいというのは功利主義的な発想（4つ目）。"},
+{q:"Why did Rawls criticize utilitarianism?",c:["It may allow the suffering of a few to be outweighed by the pleasure of many.","It gives individuals too much freedom.","It ignores the total amount of happiness.","It is based on religious beliefs."],a:0,
+ ex:"第4段落 maximizing the total happiness could allow the suffering of a few to be outweighed ...。功利主義は総量を重視するので、3つ目は逆。"},
+{q:"The word \"outweighed\" in paragraph 4 is closest in meaning to",c:["treated as less important than something greater","made physically heavier","measured exactly","hidden from view"],a:0,
+ ex:"outweigh は「〜より重い・〜に勝る」。受け身の be outweighed by ～ で「〜に比べて軽く扱われる・帳消しにされる」。"},
+{q:"【倫理】第5段落でロールズを批判した立場と人物の組合せとして正しいものはどれか。",c:["リバタリアニズム：ノージック／コミュニタリアニズム：サンデル","リバタリアニズム：サンデル／コミュニタリアニズム：ノージック","功利主義：ノージック／リバタリアニズム：サンデル","コミュニタリアニズム：ノージック／功利主義：サンデル"],a:0,jp:1,
+ ex:"ノージックは最小国家を説くリバタリアン（自由至上主義）で、再分配のための課税を権利の侵害とみた。サンデルは共同体主義（コミュニタリアニズム）の立場から、「負荷なき自己」という人間観を批判した。"}],
+pts:[
+["構文","Suppose you are asked to design ..., but with one strange condition: you do not know what position you will occupy in it.","コロンの後ろが condition の中身。what position ～ は疑問詞節で know の目的語。"],
+["構文","Since anyone might turn out to be among the worst off, it is reasonable to make sure that ...","since は「〜なので」。turn out to be ～ は「結局〜だとわかる」。the worst off は「最も暮らし向きの悪い人々」（形容詞 badly off の最上級）。"],
+["構文","the question Rawls raised, what would be fair if we did not know who we would be, remains ...","主語 the question (that) Rawls raised の後に、コンマで挟んで中身を言い換えている。動詞は remains。挿入をカッコに入れて読むと主語と動詞が見える。"],
+["倫理","原初状態・無知のヴェール・正義の二原理（平等な自由／公正な機会均等・格差原理）・リバタリアニズム・コミュニタリアニズム","公共でも倫理でも頻出。共テは「格差原理＝最も恵まれない人の利益を最大に」を、「完全な平等」や「総量の最大化」とすり替えてくる。"]],
+vocab:[["occupy","占める"],["thought experiment","思考実験"],["favor","〜に有利にする"],["guarantee","保障する"],["inequality","不平等"],["the least advantaged","最も恵まれない人々"],["outweigh","〜に勝る"],["spark","引き起こす"]]}
+];
+
+/* ========== 英語長文（倫理）コーナー ========== */
+const ENG=(()=>{
+  let cur=null; // {p, order:[[...]], pick:[], t0, done, sec}
+  const st=()=>{ store.eng=store.eng||{}; return store.eng; };
+  const words=p=>p.paras.reduce((n,x)=>n+x[0].split(/\s+/).filter(Boolean).length,0);
+  const mins=p=>Math.max(1,Math.round(words(p)/120));
+  const fname=p=>(FMAP[p.f]&&FMAP[p.f].name)||'';
+  const fmtSec=s=>Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒';
+  let tick=0;
+  function list(){
+    const S=st(), done=ENGP.filter(p=>S[p.id]).length;
+    $('#main').innerHTML=`<section class="panel"><p class="note">倫理の思想家を題材にした英語の長文（オリジナル）。1題約300語・5問。4問は英語で内容を問い、最後の1問は倫理の知識とつなぐ。答え合わせのあとに<b>全文和訳</b>と<b>ポイント解説</b>（構文・語彙・倫理）が出る。目安は1分120語。</p>
+      <div class="gen-kpi"><div><b>${done}</b><span>解いた題</span></div><div><b>${ENGP.length}</b><span>全題数</span></div><div><b>${ENGP.reduce((n,p)=>n+words(p),0)}</b><span>総語数</span></div></div></section>
+      <section class="panel"><div class="dlist">${ENGP.map((p,i)=>{ const r=S[p.id]; return `<button class="zc" data-e="${i}" style="--cc:${fieldColor(p.f)}"><span class="zn">${i+1}</span><span class="zt"><b>${esc(p.title)}</b><small>${esc(p.sub)}・${words(p)}語・目安${mins(p)}分</small></span><span class="zr${r&&r.b<3?' low':''}">${r?r.b+'/5':'—'}</span></button>`; }).join('')}</div></section>`;
+    document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>start(ENGP[+b.dataset.e]));
+  }
+  function start(p){
+    cur={p,order:p.qs.map(q=>shuffle(q.c.map((_,i)=>i))),pick:p.qs.map(()=>-1),t0:Date.now(),done:false,sec:0};
+    render(); window.scrollTo({top:0});
+  }
+  function render(){
+    clearInterval(tick); const {p}=cur, D=cur.done;
+    const all=cur.pick.every(x=>x>=0), ok=D?cur.pick.filter((x,i)=>cur.order[i][x]===p.qs[i].a).length:0;
+    $('#main').innerHTML=`<section class="panel eng">
+      <div class="row" style="justify-content:space-between"><button class="chip" id="en-back">← 英語長文の一覧</button><span class="note xr-tm" id="en-tm"></span></div>
+      <div><span class="label">${esc(fname(p))}・${words(p)}語・目安${mins(p)}分</span><h2 class="en-ttl">${esc(p.title)}</h2><p class="note">${esc(p.sub)}</p></div>
+      ${D?`<div class="rk-me"><span>正解 <b>${ok}</b> / 5</span><span>${fmtSec(cur.sec)}${cur.sec>=30?`・1分${Math.round(words(p)/cur.sec*60)}語`:''}</span></div>`:''}
+      <div class="en-text">${p.paras.map((x,i)=>`<p><span class="en-pn">${i+1}</span>${esc(x[0])}</p>${D?`<details class="more en-ja"><summary>第${i+1}段落の和訳</summary><p>${esc(x[1])}</p></details>`:''}`).join('')}</div>
+    </section>
+    <section class="panel"><h2>設問</h2>${p.qs.map((q,i)=>{ const o=cur.order[i], pk=cur.pick[i], right=o.indexOf(q.a);
+      return `<div class="ana en-q"><p class="qtext${q.jp?' jp':''}">問${i+1}　${esc(q.q)}</p><div class="choices">${o.map((k,j)=>{ let cl='choice'; if(D){ if(j===right) cl+=' ok'; else if(j===pk) cl+=' ng'; else cl+=' dim'; } else if(j===pk) cl+=' sel';
+        return `<button class="${cl}" data-q="${i}" data-j="${j}" ${D?'disabled':''}><span class="num">${NUM[j]}</span><span>${esc(q.c[k])}</span></button>`; }).join('')}</div>
+        ${D?`<p class="verdict ${pk===right?'ok':'ng'}"><span class="mark">${pk===right?'○':'×'}</span>${pk===right?'正解':'不正解　正解は'+NUM[right]}</p><p class="trap">${esc(q.ex)}</p>`:''}</div>`; }).join('')}
+      ${D?`<div class="row"><button class="btn btn-primary" id="en-again">もう一度解く</button><button class="btn" id="en-list">ほかの長文へ</button></div>`
+        :`<button class="btn btn-primary btn-big" id="en-go" ${all?'':'disabled'}>${all?'答え合わせ':'5問すべて選ぶと答え合わせできる'}</button>`}</section>
+    ${D?`<section class="panel"><h2>全文和訳</h2><div class="en-tr">${p.paras.map((x,i)=>`<p><span class="en-pn">${i+1}</span>${esc(x[1])}</p>`).join('')}</div></section>
+    <section class="panel"><h2>ポイント解説</h2>${p.pts.map(([k,h,b])=>`<div class="sx"><p><span class="tag kind">${esc(k)}</span> <b class="${k==='構文'?'en-snt':''}">${esc(h)}</b></p><p class="note">${esc(b)}</p></div>`).join('')}
+      <span class="label">語彙</span><dl class="gen-kv en-vc">${p.vocab.map(([e,j])=>`<dt>${esc(e)}</dt><dd>${esc(j)}</dd>`).join('')}</dl></section>`:''}`;
+    $('#en-back').onclick=()=>{ clearInterval(tick); cur=null; list(); window.scrollTo({top:0}); };
+    document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ const y=window.scrollY; cur.pick[+b.dataset.q]=+b.dataset.j; render(); window.scrollTo({top:y}); });
+    const g=document.getElementById('en-go'); if(g) g.onclick=grade;
+    const a=document.getElementById('en-again'); if(a) a.onclick=()=>start(p);
+    const l=document.getElementById('en-list'); if(l) l.onclick=()=>{ cur=null; list(); window.scrollTo({top:0}); };
+    const tm=$('#en-tm'), up=()=>{ if(tm) tm.textContent=D?'':'経過 '+fmtSec(Math.round((Date.now()-cur.t0)/1000)); };
+    up(); if(!D) tick=setInterval(()=>{ if(!document.getElementById('en-tm')) return clearInterval(tick); up(); },1000);
+  }
+  function grade(){
+    const {p}=cur; cur.done=true; cur.sec=Math.max(1,Math.round((Date.now()-cur.t0)/1000));
+    const ok=cur.pick.filter((x,i)=>cur.order[i][x]===p.qs[i].a).length, S=st(), r=S[p.id]||{b:0,n:0};
+    S[p.id]={b:Math.max(r.b||0,ok),l:ok,n:(r.n||0)+1,s:cur.sec,t:Date.now()}; saveStore();
+    render(); window.scrollTo({top:0});
+  }
+  function show(){ if(cur) render(); else list(); }
+  return {show,get active(){return !!(cur&&!cur.done);}};
+})();
+
+const PTITLE={eng:'英語長文',gen:'現実',practice:'演習',zk:'図鑑',dict:'辞書',rank:'ランキング',analysis:'出題分析',record:'成績',mock:'模試',garden:'育成',battle:'対戦'};
 const BNAV=['practice','zk','gen','dict','rank'];
 const SUBJ_NAME='公共，倫理';
 function markTab(v){ const t=BNAV.includes(v)?v:'practice'; document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===t?'page':'false')); }
@@ -6833,6 +7086,7 @@ function go(v,push=true){
   else if(v==='zk') ZUKAN.show();
   else if(v==='dict') DICT.show();
   else if(v==='rank') RANK.show();
+  else if(v==='eng') ENG.show();
   else if(v==='analysis') viewAnalysis();
   else if(v==='record') viewRecord();
   else if(v==='garden') GROW.view();
@@ -6847,9 +7101,9 @@ function go(v,push=true){
   pageHead(v);
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['gen','practice','zk','dict','analysis','record','mock','garden','battle','rank'].includes(h)&&h!==view)go(h,false);});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['gen','practice','zk','dict','analysis','record','mock','garden','battle','rank','eng'].includes(h)&&h!==view)go(h,false);});
 const h0=location.hash.slice(1);
-go(['gen','practice','zk','dict','analysis','record','mock','garden','battle','rank'].includes(h0)?h0:'gen',false);
+go(['gen','practice','zk','dict','analysis','record','mock','garden','battle','rank','eng'].includes(h0)?h0:'gen',false);
 GAME.hud();
 TICKER.render();
 SYNC.init();
