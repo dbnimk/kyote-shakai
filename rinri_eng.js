@@ -9201,8 +9201,8 @@ paras:[
  "当時の東北地方は、冷害と飢饉にくり返し苦しんでいた。医者として、昌益は農民の苦しみをじかに目にした。そして、食べ物を育てる人々がしばしば飢える一方で、農耕をしない人々が楽に暮らしている社会に怒りを抱くようになった。"],
 ["He wrote down his radical ideas in a large work called Shizen Shin'eido, \"The True Way of Nature.\" He also gathered a small group of followers. But his writings were not widely published during his lifetime, and his name was almost completely forgotten after his death in 1762.",
  "彼は自分の急進的な考えを、『自然真営道』という大部の著作に書きとめた。彼はまた、少数の門人を集めた。だが彼の著作は生前には広く出版されず、1762年に亡くなったあと、その名はほとんど完全に忘れられた。"],
-["In 1899 the scholar Kano Kokichi discovered a manuscript of Shizen Shin'eido and was astonished by its originality. Later, the Canadian historian E. H. Norman introduced Shoeki to the world in a book titled The Forgotten Thinker.",
- "1899年、学者の狩野亨吉が『自然真営道』の写本を発見し、その独創性に驚いた。のちにカナダの歴史家E・H・ノーマンが、『忘れられた思想家』と題した本で昌益を世界に紹介した。"],
+["In 1899 the scholar Kano Kokichi discovered a manuscript of Shizen Shin'eido and was astonished by its originality. Later, the Canadian historian E. H. Norman introduced Shoeki to readers abroad in a study written in English in 1949, and to Japanese readers in a book titled The Forgotten Thinker.",
+ "1899年、学者の狩野亨吉が『自然真営道』の写本を発見し、その独創性に驚いた。のちにカナダの歴史家E・H・ノーマンが、1949年に英語で書いた研究で昌益を海外の読者に、『忘れられた思想家』と題した本で日本の読者に紹介した。"],
 ["Unfortunately, much of the original manuscript was destroyed in the Great Kanto Earthquake of 1923, though some parts survived.",
  "不幸なことに、元の写本の多くは1923年の関東大震災で失われたが、一部は残った。"]],
 qs:[
@@ -9224,8 +9224,8 @@ kjs:[
  m:'『自然真営道』の写本。',
  el:['『自然真営道』','の写本','20字以内']},
 {t:'内容説明',q:'第3〜5段落によれば、昌益の思想はどのような経緯で知られるようになったか。60字以内の日本語で説明せよ。',u:'his name was almost completely forgotten after his death',
- m:'死後ほとんど忘れられたが、1899年に狩野亨吉が写本を発見し、のちにノーマンが世界に紹介した。',
- el:['死後ほとんど忘れられた','1899年狩野亨吉が写本を発見','ノーマンが世界に紹介（60字以内）']}],
+ m:'死後ほとんど忘れられたが、1899年に狩野亨吉が写本を発見し、のちにノーマンが内外に紹介した。',
+ el:['死後ほとんど忘れられた','1899年狩野亨吉が写本を発見','ノーマンが内外に紹介（60字以内）']}],
 pts:[
 ["構文","a society in which those who grew the food often starved","前置詞＋関係代名詞の中に those who ～。"],
 ["語法","during his lifetime","during と while の区別。"],
@@ -9318,7 +9318,7 @@ Object.assign(ENGSRC,{
 e79L:[['要約','生涯・熊野での啓示・踊念仏','一遍の伝記（『一遍聖絵』など）による。啓示の話は伝記の伝え']],
 e79a:[['要約','信不信を問わない念仏・捨てる','一遍の法語（『一遍上人語録』）の論点を言い換え']],
 e79b:[['要約','鎌倉仏教の全体像','鎌倉仏教についての一般的な説明を言い換え']],
-e80L:[['要約','生涯・写本の発見','伝記資料による。生涯には不明な点が多い']],
+e80L:[['要約','生涯・写本の発見','伝記資料による。生涯には不明な点が多い。ノーマンの英語の研究は Ando Shoeki and the Anatomy of Japanese Feudalism（1949年、日本アジア協会紀要）']],
 e80a:[['要約','自然・互性・万人直耕・自然世・法世','安藤昌益『自然真営道』の論点を言い換え']],
 e80b:[['要約','昌益と二宮尊徳','江戸の農の思想についての一般的な説明を言い換え']]
 });
